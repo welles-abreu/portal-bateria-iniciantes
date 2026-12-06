@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bateria Zero — Portal de Aprendizagem para Iniciantes</title>
+  <meta name="description" content="Portal simples e gratuito para iniciantes em bateria, com bateria virtual, guia passo a passo, 4 projetos do GitHub integrados, infográfico e vídeo tutorial." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Barra de Navegação -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#topo" class="brand" aria-label="Bateria Zero - Início">
+        <span class="brand-icon" aria-hidden="true">🥁</span>
+        <span class="brand-text">
+          <strong>Bateria Zero</strong>
+          <small>Portal para Iniciantes</small>
+        </span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu" aria-expanded="false">
+        ☰
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+        <a href="#iniciantes" class="nav-link">Primeiros Passos</a>
+        <a href="#bateria-virtual" class="nav-link">Bateria Virtual</a>
+
+        <!-- Menu Específico dos Projetos no GitHub -->
+        <div class="nav-dropdown" id="githubDropdown">
+          <button class="nav-link nav-dropdown-toggle" id="githubDropdownBtn" aria-expanded="false" aria-haspopup="true">
+            Projetos no GitHub <span class="caret">▾</span>
+          </button>
+          <div class="dropdown-menu" role="menu">
+            <a href="https://welles-abreu.github.io/BateriaRudimentos/" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+              <span class="item-badge amber">1</span>
+              <div>
+                <strong>DrumPad Academy ↗</strong>
+                <small>100 rudimentos e coordenação das mãos</small>
+              </div>
+            </a>
+            <a href="https://welles-abreu.github.io/BateriaViradas/" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+              <span class="item-badge blue">2</span>
+              <div>
+                <strong>Treinador de Bateria: Viradas ↗</strong>
+                <small>100 viradas no tempo certo</small>
+              </div>
+            </a>
+            <a href="https://welles-abreu.github.io/BateriaRock/" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+              <span class="item-badge emerald">3</span>
+              <div>
+                <strong>Treinador de Bateria Rock ↗</strong>
+                <small>100 músicas e ritmos clássicos</small>
+              </div>
+            </a>
+            <a href="https://welles-abreu.github.io/epic-drum-trainer/" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+              <span class="item-badge rose">4</span>
+              <div>
+                <strong>Faith No More — Epic ↗</strong>
+                <small>Estúdio passo a passo da música completa</small>
+              </div>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="#projetos-github" class="dropdown-footer-link">Ver explicação completa dos 4 projetos →</a>
+          </div>
+        </div>
+
+        <a href="#infografico" class="nav-link">Infográfico &amp; IA</a>
+        <a href="#video-tutorial" class="nav-link nav-cta">▶ Vídeo Tutorial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="pill-tag">100% Gratuito • Linguagem Simples • Sem Precisar de Bateria em Casa</span>
+          <h1>Aprenda Bateria do Zero, no Seu Ritmo e Sem Complicação</h1>
+          <p class="hero-lead">
+            Nunca pegou em uma baqueta? Não tem problema! Aqui você entende como a bateria funciona em poucos minutos,
+            testa os sons direto na tela e evolui usando <strong>4 aplicativos gratuitos</strong> hospedados no GitHub.
+          </p>
+          <div class="hero-actions">
+            <a href="#iniciantes" class="btn btn-primary">Começar pelos Primeiros Passos</a>
+            <a href="#video-tutorial" class="btn btn-secondary">▶ Assistir Vídeo Tutorial</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <strong>4 Apps</strong>
+              <span>Integrados no GitHub</span>
+            </div>
+            <div class="stat-box">
+              <strong>300+</strong>
+              <span>Exercícios, Viradas e Músicas</span>
+            </div>
+            <div class="stat-box">
+              <strong>IA + Agentes</strong>
+              <span>Criado para ensinar fácil</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="hero-card-title">Sua Trilha de Evolução</span>
+          </div>
+          <ol class="trail-list">
+            <li>
+              <span class="trail-step">Passo 1</span>
+              <div>
+                <strong>Entenda o básico aqui no Portal</strong>
+                <p>Conheça as peças, aprenda a contar "1, 2, 3, 4" e toque na bateria virtual.</p>
+              </div>
+            </li>
+            <li>
+              <span class="trail-step">Passo 2</span>
+              <div>
+                <strong>Solte as mãos no DrumPad Academy</strong>
+                <p>Treine direita e esquerda alternadas sem pressa.</p>
+              </div>
+            </li>
+            <li>
+              <span class="trail-step">Passo 3</span>
+              <div>
+                <strong>Aprenda Viradas e Ritmos de Rock</strong>
+                <p>Use o Treinador de Viradas e o Treinador de Bateria Rock.</p>
+              </div>
+            </li>
+            <li>
+              <span class="trail-step">Passo 4</span>
+              <div>
+                <strong>Toque uma música inteira: Epic!</strong>
+                <p>Desafie-se com o estúdio da música Epic (Faith No More).</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 1: Primeiros Passos para Iniciantes -->
+    <section id="iniciantes" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Para Quem Está Começando Hoje</span>
+          <h2>Primeiros Passos na Bateria (Sem Mistério)</h2>
+          <p>Esqueça palavras difíceis. Tudo o que você precisa para começar está explicado abaixo de um jeito simples.</p>
+        </div>
+
+        <div class="cards-grid-3">
+          <article class="info-card">
+            <div class="card-icon">🥁</div>
+            <h3>1. Conheça as Peças Principais</h3>
+            <p>A bateria parece grande, mas 90% das músicas usam apenas <strong>3 peças</strong>:</p>
+            <ul class="simple-list">
+              <li><strong>Bumbo:</strong> O tambor grande no chão. Você toca com o <em>pé direito</em>. Faz o som grave ("TUM").</li>
+              <li><strong>Caixa:</strong> O tambor no meio das pernas. Você toca com a <em>mão esquerda</em>. Faz o som seco ("TÁ").</li>
+              <li><strong>Chimbal:</strong> Os dois pratos fechados do lado esquerdo. Você toca com a <em>mão direita</em> ("TSI-TSI").</li>
+              <li><strong>Tons, Surdo e Prato de Ataque:</strong> Usados para fazer <em>viradas</em> e finalizar frases.</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon">🥢</div>
+            <h3>2. Como Segurar as Baquetas</h3>
+            <p>Não precisa fazer força! A baqueta deve quicar livremente, como uma bola de basquete:</p>
+            <ul class="simple-list">
+              <li><strong>Ponto de equilíbrio:</strong> Segure a baqueta um pouco abaixo do meio dela.</li>
+              <li><strong>Pinça leve:</strong> Apoie entre o <em>polegar</em> e a primeira dobra do <em>dedo indicador</em>.</li>
+              <li><strong>Outros dedos:</strong> Apenas abraçam a baqueta sem apertar.</li>
+              <li><strong>Postura:</strong> Sente com as costas retas, ombros relaxados e joelhos em ângulo de 90°.</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon">⏱️</div>
+            <h3>3. O Segredo do Ritmo: Contar até 4</h3>
+            <p>Quase todo rock e pop funciona contando em voz alta: <strong>1 — 2 — 3 — 4</strong> sem parar.</p>
+            <ul class="simple-list">
+              <li><strong>No 1 e no 3:</strong> Pise no <em>Bumbo</em> ("TUM").</li>
+              <li><strong>No 2 e no 4:</strong> Bata na <em>Caixa</em> ("TÁ").</li>
+              <li><strong>No 1, 2, 3 e 4:</strong> Bata no <em>Chimbal</em> ("TSI").</li>
+              <li><strong>O que é BPM?</strong> Significa "batidas por minuto". BPM baixo (60) é bem devagar; BPM alto (120) é rápido. Sempre comece devagar!</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Plano de 4 Semanas -->
+        <div class="roadmap-box">
+          <h3>📅 Roteiro Simples de 4 Semanas (15 minutos por dia)</h3>
+          <div class="roadmap-grid">
+            <div class="roadmap-item">
+              <span class="week-badge">Semana 1</span>
+              <h4>Mãos Soltas</h4>
+              <p>Treine alternar mão direita e esquerda na almofada ou na Bateria Virtual. Abra o <strong>DrumPad Academy</strong> nos exercícios 1 a 5.</p>
+            </div>
+            <div class="roadmap-item">
+              <span class="week-badge">Semana 2</span>
+              <h4>Sua Primeira Levada</h4>
+              <p>Junte pé (1 e 3) + caixa (2 e 4) + chimbal (1-2-3-4) em 65 BPM. Comece a testar viradas curtas no <strong>Treinador de Viradas</strong>.</p>
+            </div>
+            <div class="roadmap-item">
+              <span class="week-badge">Semana 3</span>
+              <h4>Ritmos de Rock</h4>
+              <p>Entre no <strong>Treinador de Bateria Rock</strong>, escolha músicas fáceis (Nível 1) e use o botão Loop para repetir trechos.</p>
+            </div>
+            <div class="roadmap-item">
+              <span class="week-badge">Semana 4</span>
+              <h4>Música Completa</h4>
+              <p>Abra o projeto <strong>Faith No More — Epic</strong> no <em>Modo Simplificado</em> e toque compasso por compasso até o final!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 2: Bateria Virtual Interativa -->
+    <section id="bateria-virtual" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Teste Agora Sem Instalar Nada</span>
+          <h2>Bateria Virtual para Iniciantes</h2>
+          <p>Clique nas peças abaixo ou use o teclado do computador. Você também pode ligar a <strong>Levada Automática</strong> para ouvir como o "1, 2, 3, 4" soa na prática!</p>
+        </div>
+
+        <div class="drumkit-panel">
+          <div class="drumkit-controls">
+            <button id="btnDemoBeat" class="btn btn-primary">▶ Ouvir Primeira Levada (1-2-3-4)</button>
+            <div class="bpm-inline">
+              <label for="portalBpm">Velocidade: <strong id="portalBpmVal">75</strong> BPM</label>
+              <input type="range" id="portalBpm" min="50" max="130" value="75" />
+            </div>
+            <div class="beat-counter" aria-live="polite">
+              <span>Contagem:</span>
+              <strong id="beatNum1" class="beat-dot">1</strong>
+              <strong id="beatNum2" class="beat-dot">2</strong>
+              <strong id="beatNum3" class="beat-dot">3</strong>
+              <strong id="beatNum4" class="beat-dot">4</strong>
+            </div>
+          </div>
+
+          <div class="drum-pads-grid" id="drumPadsGrid">
+            <button class="drum-pad pad-cymbal" data-sound="crash" data-key="Q">
+              <span class="pad-key">Tecla Q</span>
+              <strong>Prato Ataque</strong>
+              <small>Finaliza viradas</small>
+            </button>
+            <button class="drum-pad pad-tom" data-sound="tom1" data-key="W">
+              <span class="pad-key">Tecla W</span>
+              <strong>Tom 1 (Agudo)</strong>
+              <small>Para viradas</small>
+            </button>
+            <button class="drum-pad pad-tom" data-sound="tom2" data-key="E">
+              <span class="pad-key">Tecla E</span>
+              <strong>Tom 2 (Médio)</strong>
+              <small>Para viradas</small>
+            </button>
+            <button class="drum-pad pad-cymbal" data-sound="ride" data-key="R">
+              <span class="pad-key">Tecla R</span>
+              <strong>Prato Condução</strong>
+              <small>Refrão das músicas</small>
+            </button>
+
+            <button class="drum-pad pad-hihat" data-sound="hihat" data-key="A">
+              <span class="pad-key">Tecla A</span>
+              <strong>Chimbal</strong>
+              <small>Mão direita (1-2-3-4)</small>
+            </button>
+            <button class="drum-pad pad-snare" data-sound="snare" data-key="S">
+              <span class="pad-key">Tecla S</span>
+              <strong>Caixa ("TÁ")</strong>
+              <small>Mão esquerda (2 e 4)</small>
+            </button>
+            <button class="drum-pad pad-kick" data-sound="kick" data-key=" ">
+              <span class="pad-key">ESPAÇO</span>
+              <strong>Bumbo ("TUM")</strong>
+              <small>Pé direito (1 e 3)</small>
+            </button>
+            <button class="drum-pad pad-tom" data-sound="floor" data-key="D">
+              <span class="pad-key">Tecla D</span>
+              <strong>Surdo (Grave)</strong>
+              <small>Fim das viradas</small>
+            </button>
+          </div>
+          <p class="hint-text" id="lastHitLabel">💡 Dica: clique em qualquer peça acima ou pressione Espaço, A, S, D, Q, W, E, R no teclado.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 3: Projetos no GitHub (Menu Específico + Explicações) -->
+    <section id="projetos-github" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Menu de Projetos no GitHub</span>
+          <h2>4 Treinadores Gratuitos para Você Evoluir</h2>
+          <p>Todos esses projetos já estão prontos e publicados no GitHub do autor (<strong>welles-abreu</strong>). Veja para que serve cada um e abra direto no seu navegador:</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Projeto 1: DrumPad Academy -->
+          <article class="project-card" id="proj-drumpad">
+            <div class="project-top">
+              <span class="project-badge amber">Projeto 1 • Base e Mãos</span>
+              <h3>DrumPad Academy</h3>
+              <p class="project-sub">Mestre dos Rudimentos</p>
+            </div>
+            <p class="project-desc">
+              <strong>O que é em linguagem simples:</strong> É uma academia para suas mãos. Antes de sair batendo em tudo, o baterista treina combinações simples de direita e esquerda (chamadas de <em>rudimentos</em>) para ganhar controle e velocidade.
+            </p>
+            <ul class="project-points">
+              <li>✅ <strong>100 exercícios progressivos</strong> do zero ao avançado.</li>
+              <li>✅ Controle fácil de velocidade (BPM) e busca por exercício.</li>
+              <li>✅ Botão para marcar cada exercício que você já dominou.</li>
+            </ul>
+            <div class="project-actions">
+              <a href="https://welles-abreu.github.io/BateriaRudimentos/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Abrir App Online ↗</a>
+              <a href="https://github.com/welles-abreu/BateriaRudimentos" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Código no GitHub</a>
+            </div>
+          </article>
+
+          <!-- Projeto 2: Treinador de Bateria Viradas -->
+          <article class="project-card" id="proj-viradas">
+            <div class="project-top">
+              <span class="project-badge blue">Projeto 2 • Transições</span>
+              <h3>Treinador de Bateria: Viradas</h3>
+              <p class="project-sub">DrumFill Academy</p>
+            </div>
+            <p class="project-desc">
+              <strong>O que é em linguagem simples:</strong> "Virada" é aquele momento emocionante em que o baterista passa pelos tambores antes do refrão. Esse app ensina <strong>100 viradas</strong> sem deixar você perder o tempo da música.
+            </p>
+            <ul class="project-points">
+              <li>✅ Modo <strong>Só a Virada</strong> ou <strong>Contexto Musical</strong> (3 compassos de ritmo + virada + prato).</li>
+              <li>✅ Registra o seu recorde de velocidade (BPM máximo) em cada virada.</li>
+              <li>✅ Permite salvar seu progresso em arquivo e continuar depois.</li>
+            </ul>
+            <div class="project-actions">
+              <a href="https://welles-abreu.github.io/BateriaViradas/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Abrir App Online ↗</a>
+              <a href="https://github.com/welles-abreu/BateriaViradas" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Código no GitHub</a>
+            </div>
+          </article>
+
+          <!-- Projeto 3: Treinador de Bateria Rock -->
+          <article class="project-card" id="proj-rock">
+            <div class="project-top">
+              <span class="project-badge emerald">Projeto 3 • Repertório</span>
+              <h3>Treinador de Bateria Rock</h3>
+              <p class="project-sub">DrumAcademy Pro</p>
+            </div>
+            <p class="project-desc">
+              <strong>O que é em linguagem simples:</strong> É onde você coloca a mão na massa tocando ritmos de verdade! Reúne <strong>100 músicas de rock</strong> divididas por tamanho e dificuldade, começando por clássicos fáceis como <em>We Will Rock You</em>.
+            </p>
+            <ul class="project-points">
+              <li>✅ Escolha entre <strong>Nível 1, 2 ou 3</strong> na mesma música.</li>
+              <li>✅ Função <strong>Loop A-B</strong> para repetir só a parte que achou difícil.</li>
+              <li>✅ Metrônomo integrado e opção de silenciar a guia para tocar sozinho.</li>
+            </ul>
+            <div class="project-actions">
+              <a href="https://welles-abreu.github.io/BateriaRock/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Abrir App Online ↗</a>
+              <a href="https://github.com/welles-abreu/BateriaRock" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Código no GitHub</a>
+            </div>
+          </article>
+
+          <!-- Projeto 4: Faith No More - Epic -->
+          <article class="project-card" id="proj-epic">
+            <div class="project-top">
+              <span class="project-badge rose">Projeto 4 • Música Completa</span>
+              <h3>Faith No More — Epic</h3>
+              <p class="project-sub">Epic Drum Trainer Studio</p>
+            </div>
+            <p class="project-desc">
+              <strong>O que é em linguagem simples:</strong> Um estúdio dedicado inteiro a uma música famosa: <em>"Epic"</em>, da banda Faith No More (87 BPM). Ele mostra exatamente o que tocar em cada compasso, do começo ao fim.
+            </p>
+            <ul class="project-points">
+              <li>✅ <strong>Modo Simplificado</strong> (ideal para iniciantes) e <strong>Modo Original</strong>.</li>
+              <li>✅ Navegue compasso por compasso e use <strong>Auto +2 BPM</strong> para acelerar aos poucos.</li>
+              <li>✅ Tem até botão para gravar um vídeo do seu treino direto no navegador!</li>
+            </ul>
+            <div class="project-actions">
+              <a href="https://welles-abreu.github.io/epic-drum-trainer/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Abrir App Online ↗</a>
+              <a href="https://github.com/welles-abreu/epic-drum-trainer" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Código no GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 4: Infográfico (Imagem + Versão Interativa sobre IA e Agentes) -->
+    <section id="infografico" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Bastidores da Criação</span>
+          <h2>Infográfico: O Portal, os Projetos e o Uso de IA e Agentes</h2>
+          <p>Entenda de forma visual como este portal e os 4 aplicativos do menu foram construídos com a ajuda de Inteligência Artificial e Agentes autônomos.</p>
+        </div>
+
+        <!-- Infográfico Visual Gerado por IA -->
+        <div class="infographic-image-card">
+          <div class="infographic-toolbar">
+            <span>🖼️ Infográfico Ilustrado (Alta Resolução)</span>
+            <a href="assets/infografico-portal-bateria.jpg" download="infografico-portal-bateria.jpg" class="btn btn-secondary btn-sm">⬇ Baixar Infográfico (JPG)</a>
+          </div>
+          <div class="infographic-img-wrap">
+            <img src="assets/infografico-portal-bateria.jpg" alt="Infográfico explicando o Portal de Bateria para Iniciantes, os 4 projetos do GitHub e o processo de criação com IA e Agentes" loading="lazy" />
+          </div>
+        </div>
+
+        <!-- Infográfico Interativo Detalhado (Texto nítido e acessível) -->
+        <div class="interactive-infographic">
+          <h3 class="infographic-subtitle">Como a IA e os Agentes Criaram Tudo Passo a Passo</h3>
+
+          <div class="ai-flow-grid">
+            <div class="ai-step-card">
+              <span class="ai-step-num">01</span>
+              <h4>Ideia &amp; Didática Humana</h4>
+              <p>O autor definiu o objetivo: <strong>ensinar bateria para quem nunca tocou</strong>, usando linguagem simples e exercícios reais em vez de teoria pesada.</p>
+            </div>
+            <div class="ai-step-card">
+              <span class="ai-step-num">02</span>
+              <h4>Agente Pedagógico</h4>
+              <p>Organizou a trilha em 4 degraus: <em>Mãos (Rudimentos) → Viradas → Ritmos de Rock → Música Completa (Epic)</em>, criando 300+ lições progressivas.</p>
+            </div>
+            <div class="ai-step-card">
+              <span class="ai-step-num">03</span>
+              <h4>Agente de Áudio no Navegador</h4>
+              <p>Em vez de depender de arquivos MP3 pesados, programou a <strong>Web Audio API</strong> para gerar sons de bumbo, caixa, pratos e metrônomo na hora.</p>
+            </div>
+            <div class="ai-step-card">
+              <span class="ai-step-num">04</span>
+              <h4>Agente de Interface &amp; Publicação</h4>
+              <p>Criou telas claras com contadores visuais, salvamento automático no navegador e publicou os 4 projetos gratuitamente no <strong>GitHub Pages</strong>.</p>
+            </div>
+          </div>
+
+          <div class="creation-table-wrap">
+            <h4>Resumo do Processo de Criação de Cada Projeto do Menu</h4>
+            <table class="creation-table">
+              <thead>
+                <tr>
+                  <th>Projeto</th>
+                  <th>Problema que Resolve</th>
+                  <th>O que a IA Construiu</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Portal Bateria Zero</strong></td>
+                  <td>Iniciante não sabe por onde começar nem o nome das peças.</td>
+                  <td>Guia sem jargões, bateria virtual clicável, infográfico e vídeo tutorial narrado.</td>
+                </tr>
+                <tr>
+                  <td><strong>DrumPad Academy</strong></td>
+                  <td>Mãos travadas e falta de coordenação direita/esquerda.</td>
+                  <td>Motor de 100 rudimentos com busca, controle de BPM e marcação de domínio.</td>
+                </tr>
+                <tr>
+                  <td><strong>Treinador de Viradas</strong></td>
+                  <td>Aluno se perde no tempo quando tenta fazer uma virada.</td>
+                  <td>100 viradas com modo "Contexto Musical" (3 ritmos + virada + prato) e recorde de BPM.</td>
+                </tr>
+                <tr>
+                  <td><strong>Treinador de Bateria Rock</strong></td>
+                  <td>Falta de motivação ao treinar só exercícios isolados.</td>
+                  <td>Catálogo de 100 músicas de rock com 3 níveis, Loop A-B e metrônomo.</td>
+                </tr>
+                <tr>
+                  <td><strong>Faith No More — Epic</strong></td>
+                  <td>Tocar uma música inteira parece impossível no começo.</td>
+                  <td>Estúdio compasso a compasso com Modo Simplificado, Auto +2 BPM e gravador de vídeo.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 5: Vídeo Tutorial Interativo -->
+    <section id="video-tutorial" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Guia em Vídeo Passo a Passo</span>
+          <h2>Vídeo Tutorial: Como Usar o Portal e os 4 Projetos</h2>
+          <p>Dê o play abaixo para assistir a uma explicação animada e narrada em português mostrando cada tela e botão. Se quiser, você também pode baixar o vídeo!</p>
+        </div>
+
+        <div class="video-studio">
+          <div class="video-stage-wrap">
+            <canvas id="tutorialCanvas" width="1280" height="720" aria-label="Player do vídeo tutorial animado"></canvas>
+            <div class="video-overlay-play" id="videoOverlayPlay">
+              <button id="btnBigPlay" class="big-play-btn" aria-label="Iniciar vídeo tutorial">▶ Assistir Vídeo Tutorial</button>
+            </div>
+          </div>
+
+          <div class="video-controls-bar">
+            <div class="video-progress-wrap">
+              <input type="range" id="videoSeek" min="0" max="100" value="0" aria-label="Progresso do vídeo" />
+              <div class="video-time">
+                <span id="videoCurrentTime">00:00</span> / <span id="videoTotalTime">01:24</span>
+              </div>
+            </div>
+
+            <div class="video-buttons-row">
+              <div class="video-left-btns">
+                <button id="btnVideoPlayPause" class="btn btn-primary btn-sm">▶ Play</button>
+                <button id="btnVideoRestart" class="btn btn-ghost btn-sm">↺ Reiniciar</button>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="chkNarration" checked />
+                  <span>🔊 Narração em Voz</span>
+                </label>
+                <label class="toggle-chip">
+                  <input type="checkbox" id="chkDrumSfx" checked />
+                  <span>🥁 Som de Bateria</span>
+                </label>
+              </div>
+              <div class="video-right-btns">
+                <button id="btnExportVideo" class="btn btn-secondary btn-sm">⬇ Gravar e Baixar Vídeo (.webm)</button>
+              </div>
+            </div>
+            <p class="video-status-msg" id="videoStatusMsg">Clique em Play ou escolha um capítulo abaixo para começar.</p>
+          </div>
+
+          <div class="video-chapters" id="videoChapters">
+            <button class="chapter-btn active" data-chapter="0">1. Bem-vindo ao Portal</button>
+            <button class="chapter-btn" data-chapter="1">2. Bateria Virtual (1-2-3-4)</button>
+            <button class="chapter-btn" data-chapter="2">3. DrumPad Academy</button>
+            <button class="chapter-btn" data-chapter="3">4. Treinador de Viradas</button>
+            <button class="chapter-btn" data-chapter="4">5. Treinador de Bateria Rock</button>
+            <button class="chapter-btn" data-chapter="5">6. Faith No More: Epic &amp; IA</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Bateria Zero — Portal de Aprendizagem para Iniciantes</strong>
+        <p>Integrado aos projetos de <a href="https://github.com/welles-abreu" target="_blank" rel="noopener noreferrer">github.com/welles-abreu</a>. Criado com auxílio de IA e Agentes.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://welles-abreu.github.io/BateriaRudimentos/" target="_blank" rel="noopener noreferrer">DrumPad Academy</a>
+        <a href="https://welles-abreu.github.io/BateriaViradas/" target="_blank" rel="noopener noreferrer">Treinador Viradas</a>
+        <a href="https://welles-abreu.github.io/BateriaRock/" target="_blank" rel="noopener noreferrer">Treinador Rock</a>
+        <a href="https://welles-abreu.github.io/epic-drum-trainer/" target="_blank" rel="noopener noreferrer">Faith No More Epic</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
