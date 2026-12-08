@@ -37,7 +37,376 @@ if (githubDropdown && githubDropdownBtn) {
 }
 
 // ==========================================
-// 2. Motor de Áudio da Bateria (Web Audio API)
+// 2. Sistema Bilíngue Completo (PT / EN)
+// ==========================================
+let currentLang = 'pt';
+const ptOriginals = { text: new Map(), html: new Map() };
+
+document.querySelectorAll('[data-i18n]').forEach((el) => {
+  ptOriginals.text.set(el, el.textContent);
+});
+document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+  ptOriginals.html.set(el, el.innerHTML);
+});
+
+const enDict = {
+  'brand.sub': 'Beginner Learning Portal',
+  'nav.start': 'First Steps',
+  'nav.history': 'History & Timeline',
+  'nav.illustrations': 'Illustrations & Sheet Music',
+  'nav.virtual': 'Virtual Drums',
+  'nav.github': 'GitHub Projects',
+  'nav.infographic': 'Infographic & AI',
+  'nav.video': '▶ Video Tutorial',
+  'menu.p1': '100 rudiments & hand coordination',
+  'menu.p2t': 'Drum Fill Trainer ↗',
+  'menu.p2': '100 drum fills in time',
+  'menu.p3t': 'Rock Drum Trainer ↗',
+  'menu.p3': '100 classic rock songs & beats',
+  'menu.p4': 'Step-by-step full song studio',
+  'menu.all': 'See full explanation of all 4 projects →',
+
+  'hero.pill': '100% Free • Simple Language • Bilingual (PT / EN) • No Drum Kit Needed at Home',
+  'hero.title': 'Learn Drums from Scratch, at Your Own Pace and Without Complication',
+  'hero.lead': 'Never held a drumstick before? No problem! Here you learn the history of the instrument, see step-by-step posture and sheet-music illustrations, test real sounds on screen, and level up using <strong>4 free apps</strong> hosted on GitHub.',
+  'hero.cta1': 'Start with First Steps',
+  'hero.cta2': '🎨 View Illustrations & Sheet Music',
+  'hero.cta3': '▶ Watch Video Tutorial',
+  'hero.stat1': 'Integrated on GitHub',
+  'hero.stat2': 'Exercises, Fills & Songs',
+  'hero.stat3': 'Translated Portal & Apps',
+
+  'trail.title': 'Your Learning Path',
+  'trail.s1': 'Step 1',
+  'trail.t1': 'Learn the basics & posture right here',
+  'trail.d1': 'Meet the drum pieces, count "1, 2, 3, 4", explore illustrations and play the virtual kit.',
+  'trail.s2': 'Step 2',
+  'trail.t2': 'Loosen your hands in DrumPad Academy',
+  'trail.d2': 'Practice alternating right and left hands without rushing.',
+  'trail.s3': 'Step 3',
+  'trail.t3': 'Learn Fills and Rock Grooves',
+  'trail.d3': 'Use the Drum Fill Trainer and Rock Drum Trainer.',
+  'trail.s4': 'Step 4',
+  'trail.t4': 'Play a complete song: Epic!',
+  'trail.d4': 'Challenge yourself with the Faith No More — Epic studio.',
+
+  's1.kicker': 'For Total Beginners',
+  's1.title': 'First Steps on the Drums (No Mystery)',
+  's1.sub': 'Forget complicated jargon. Everything you need to start today is explained below in plain English.',
+  's1.c1.title': '1. Meet the Main Pieces',
+  's1.c1.p': 'A drum kit looks big, but 90% of songs use just <strong>3 pieces</strong>:',
+  's1.c1.l1': '<strong>Bass Drum (Kick):</strong> The big floor drum. Played with your <em>right foot</em>. Makes a deep "BOOM" sound.',
+  's1.c1.l2': '<strong>Snare Drum:</strong> The drum between your legs. Played with your <em>left hand</em>. Makes a crisp "CRACK".',
+  's1.c1.l3': '<strong>Hi-Hat:</strong> Two closed cymbals on the left. Played with your <em>right hand</em> ("TSI-TSI").',
+  's1.c1.l4': '<strong>Toms, Floor Tom & Crash:</strong> Used for <em>drum fills</em> and ending musical phrases.',
+
+  's1.c2.title': '2. How to Hold Drumsticks',
+  's1.c2.p': 'Never squeeze hard! The stick should bounce freely like a basketball:',
+  's1.c2.l1': '<strong>Balance point:</strong> Hold the stick about one-third up from the bottom.',
+  's1.c2.l2': '<strong>Light pinch:</strong> Rest it between your <em>thumb</em> and the first crease of your <em>index finger</em>.',
+  's1.c2.l3': '<strong>Other fingers:</strong> Gently wrap around the stick without tension.',
+  's1.c2.l4': '<strong>Posture:</strong> Sit with a straight back, relaxed shoulders, and knees at a 90°–100° angle.',
+
+  's1.c3.title': '3. The Secret of Rhythm: Count to 4',
+  's1.c3.p': 'Almost all rock and pop works by counting out loud: <strong>1 — 2 — 3 — 4</strong> non-stop.',
+  's1.c3.l1': '<strong>On 1 and 3:</strong> Step on the <em>Bass Drum</em> ("BOOM").',
+  's1.c3.l2': '<strong>On 2 and 4:</strong> Hit the <em>Snare</em> ("CRACK").',
+  's1.c3.l3': '<strong>On 1, 2, 3 and 4:</strong> Tap the <em>Hi-Hat</em> ("TSI").',
+  's1.c3.l4': '<strong>What is BPM?</strong> It means "beats per minute". Low BPM (60) is slow; high BPM (120) is fast. Always start slow!',
+
+  'road.title': '📅 Simple 4-Week Roadmap (15 minutes a day)',
+  'road.w1b': 'Week 1',
+  'road.w1t': 'Loose Hands',
+  'road.w1d': 'Practice alternating right and left hands on a pillow or Virtual Drums. Open <strong>DrumPad Academy</strong> on exercises 1 to 5.',
+  'road.w2b': 'Week 2',
+  'road.w2t': 'Your First Groove',
+  'road.w2d': 'Combine kick (1 & 3) + snare (2 & 4) + hi-hat (1-2-3-4) at 65 BPM. Test short fills in <strong>DrumFill Academy</strong>.',
+  'road.w3b': 'Week 3',
+  'road.w3t': 'Rock Beats',
+  'road.w3d': 'Open <strong>Rock Drum Trainer</strong>, pick easy songs (Level 1) and use the Loop A-B button to repeat tricky parts.',
+  'road.w4b': 'Week 4',
+  'road.w4t': 'Full Song',
+  'road.w4d': 'Open <strong>Faith No More — Epic</strong> in <em>Simplified Mode</em> and play measure by measure to the end!',
+
+  'hist.kicker': 'From Multiple Musicians to One Instrument',
+  'hist.title': 'History of the Drum Kit & Timeline',
+  'hist.sub': 'Did you know that before 1909 it took 3 or 4 separate musicians to play what one drummer plays alone today? Discover how the drum kit was born.',
+  'hist.why.title': 'How Did the "Drum Kit" Start?',
+  'hist.why.p1': 'In the 19th century, military bands and orchestras had one musician for the bass drum, another for the snare, and another for cymbals. In New Orleans theaters and clubs, space and budgets were tight—so drummers grouped everything around one chair, creating the "trap set".',
+  'hist.why.p2': 'In Portuguese this set is called "bateria", and in English "drum kit" or "drum set" — a unified battery of percussion instruments.',
+  'hist.key.title': 'The 1909 Invention That Changed Music',
+  'hist.key.p1': 'The big breakthrough was the practical bass drum pedal patented by William F. Ludwig in 1909. With the right foot playing the bass drum, both hands were free to play snare, cymbals, and effects simultaneously.',
+  'hist.key.p2': 'Soon after, the foot-operated hi-hat arrived, completing the 4-limb coordination that defines modern drumming.',
+  'tl.heading': 'Timeline: How the Drum Kit Evolved Worldwide',
+  'tl.1.t': 'Street Bands & "Double Drumming"',
+  'tl.1.d': 'New Orleans musicians begin playing bass drum and snare together using a single stick or makeshift wooden pedals.',
+  'tl.2.t': 'The Ludwig Pedal',
+  'tl.2.d': 'William F. Ludwig patents the first modern spring-driven bass drum pedal. The modern drum kit is officially born.',
+  'tl.3.t': 'Jazz Era & the Hi-Hat',
+  'tl.3.d': 'The hi-hat stand and tunable toms appear. Drummers like Gene Krupa and Buddy Rich turn the drummer into a stage star.',
+  'tl.4.t': 'Rock Explosion & Plastic Heads',
+  'tl.4.d': 'Mylar plastic drumheads replace animal skin, handling heavy hitting. Ringo Starr, John Bonham, and Keith Moon define rock.',
+  'tl.5.t': 'Arrival of Electronic Drums',
+  'tl.5.d': 'Electronic pads (Simmons, Roland) and MIDI arrive, enabling silent headphone practice and studio-quality samples.',
+  'tl.6.y': '2000–Today',
+  'tl.6.t': 'Hybrid Kits, Mesh Heads & AI',
+  'tl.6.d': 'Silent mesh drumheads, hybrid acoustic-electronic kits, and interactive AI learning platforms — just like this portal!',
+
+  'guide.kicker': 'Complete Educational Guide',
+  'guide.title': 'Drum Types, Accessories, Posture & Reading Sheet Music',
+  'guide.sub': 'Explore the differences between acoustic and electronic drums, kit variations, essential gear, and step-by-step visual diagrams.',
+  'comp.title': '🔊 Acoustic Drums vs. ⚡ Electronic Drums',
+  'comp.ac.badge': 'Acoustic (Traditional)',
+  'comp.ac.title': 'Natural sound of wood and bronze',
+  'comp.ac.l1': '<strong>How it works:</strong> Sound comes from real vibration of drumheads, wooden shells, and bronze cymbals.',
+  'comp.ac.l2': '<strong>Strength:</strong> Unmatched expression and dynamics; every hit naturally changes tone.',
+  'comp.ac.l3': '<strong>Watch out:</strong> Very loud (95–115 dB). Apartments require mufflers or soundproofing.',
+  'comp.ac.l4': '<strong>Best for:</strong> Live gigs, recording studios, houses with space, and classic feel.',
+  'comp.el.badge': 'Electronic (Digital)',
+  'comp.el.title': 'Silent practice with headphones',
+  'comp.el.l1': '<strong>How it works:</strong> Sensors inside rubber or mesh pads trigger recorded studio sounds inside a module.',
+  'comp.el.l2': '<strong>Strength:</strong> Practice late at night with headphones, compact footprint, easy USB/MIDI recording.',
+  'comp.el.l3': '<strong>Watch out:</strong> Electronic cymbals feel different from metal cymbals; requires power.',
+  'comp.el.l4': '<strong>Best for:</strong> Apartments, home beginners, and quick home-studio recording.',
+
+  'kits.title': '🎛️ Main Drum Kit Variations',
+  'kits.k1.t': 'Jazz / Bop Kit',
+  'kits.k1.d': 'Small 18" kick, snare, 1 rack tom, 1 floor tom. Open, light sound and easy to carry.',
+  'kits.k2.t': 'Standard Kit (Rock / Pop)',
+  'kits.k2.d': 'The world’s most popular setup: 20"/22" kick, snare, 2 rack toms, 1 floor tom. Fits almost any style.',
+  'kits.k3.t': 'Heavy / Double-Bass Kit',
+  'kits.k3.d': 'Extra toms, extra cymbals, and two bass drums (or double pedal) for fast metal & hard rock.',
+  'kits.k4.tag': 'Compact',
+  'kits.k4.t': 'Cocktail / Hybrid Kit',
+  'kits.k4.d': 'Mixes compact acoustic drums with electronic pads for small venues and modern live shows.',
+
+  'illus.title': '🎨 Illustrations, Arrow Flows & Visual Guides',
+  'il1.title': 'Drum Kit Anatomy (Top-Down View)',
+  'il1.sub': 'Standard right-handed layout — where each piece sits around the throne',
+  'il2.title': 'How to Sit & Proper Posture',
+  'il2.sub': 'Angles that prevent back pain and give your feet solid control',
+  'il3.title': 'How to Hold & Strike the Stick (Stroke Flow)',
+  'il3.sub': 'Light fulcrum pinch + wrist motion and natural rebound',
+  'il4.title': 'Essential Drummer Accessories',
+  'il4.sub': 'Gear that helps you practice at home and protect your ears',
+  'il5.title': 'Visual Guide to Reading Drum Sheet Music (No Fear!)',
+  'il5.sub': 'In drum notation, each line/space is a drum piece — not do-re-mi pitch!',
+  'il5.btn': '▶ Listen to this Example Measure',
+
+  'svg.kick': 'KICK',
+  'svg.snare': 'SNARE',
+  'svg.floor': 'FLOOR TOM',
+  'svg.hihat': 'HI-HAT',
+  'svg.crash': 'CRASH',
+  'svg.ride': 'RIDE',
+  'svg.throne': 'THRONE',
+  'svg.front': '▲ FRONT (AUDIENCE) ▲',
+  'svg.leftfoot': 'Left Foot: Hi-Hat',
+  'svg.rightfoot': 'Right Foot: Kick Pedal',
+  'svg.spine': 'Straight Spine',
+  'svg.shoulders': 'Relaxed shoulders',
+  'svg.snareh': 'Snare at waist height',
+  'svg.pedal': 'Heel free on pedal',
+  'svg.gripTitle': '1. BALANCE POINT (FULCRUM)',
+  'svg.fulcrum': 'Pinch: Thumb + Index (1/3)',
+  'svg.butt': 'Leave ~2–3 fingers at butt',
+  'svg.fingers': 'Other fingers rest lightly without squeezing',
+  'svg.strokeTitle': '2. STROKE FLOW (DON’T HIT WITH YOUR SHOULDER!)',
+  'svg.st1': '1. PREPARE',
+  'svg.st1a': 'Rotate wrist',
+  'svg.st1b': 'upward',
+  'svg.st2': '2. STRIKE',
+  'svg.st2a': 'Drop fast',
+  'svg.st2b': 'to head center',
+  'svg.st3': '3. REBOUND',
+  'svg.st3a': 'Let the stick',
+  'svg.st3b': 'bounce back!',
+  'svg.acc1': 'Sticks 5A / 7A',
+  'svg.acc1d': '5A is the best all-rounder',
+  'svg.acc2': 'Practice Pad',
+  'svg.acc2d': 'Silent hand training',
+  'svg.acc3': 'Ear Protection',
+  'svg.acc3d': 'Must-have for acoustic',
+  'svg.acc4': 'Metronome',
+  'svg.acc4d': 'Keeps steady timing',
+  'svg.acc5': 'Kick Pedal',
+  'svg.acc5d': 'Single or Double',
+  'svg.acc6': 'Drum Throne',
+  'svg.acc6d': 'Stable & adjustable',
+  'svg.staffTitle': '5-LINE DRUM STAFF (BASIC 4/4 GROOVE)',
+  'svg.mapHH': 'Hi-Hat (above 5th line)',
+  'svg.mapSnare': 'Snare (3rd space)',
+  'svg.mapKick': 'Bass Drum (1st space)',
+  'svg.noteTip': 'Golden rule: "×" always means Cymbals (Hi-Hat/Crash/Ride) and solid dots mean Drums (Snare/Kick/Toms).',
+
+  'vk.kicker': 'Try Now Without Installing Anything',
+  'vk.title': 'Virtual Drum Kit for Beginners',
+  'vk.sub': 'Click the pads below or use your computer keyboard. You can also turn on the <strong>Automatic Groove</strong> to hear how "1, 2, 3, 4" sounds in action!',
+  'vk.demo': '▶ Play First Groove (1-2-3-4)',
+  'vk.speed': 'Speed:',
+  'vk.count': 'Count:',
+  'vk.hint': '💡 Tip: click any piece above or press Space, A, S, D, Q, W, E, R on your keyboard.',
+  'pad.q': 'Key Q',
+  'pad.w': 'Key W',
+  'pad.e': 'Key E',
+  'pad.r': 'Key R',
+  'pad.a': 'Key A',
+  'pad.s': 'Key S',
+  'pad.d': 'Key D',
+  'pad.space': 'SPACE',
+  'pad.crash': 'Crash Cymbal',
+  'pad.crashd': 'Ends drum fills',
+  'pad.tom1': 'Tom 1 (High)',
+  'pad.tom1d': 'For fills',
+  'pad.tom2': 'Tom 2 (Mid)',
+  'pad.tom2d': 'For fills',
+  'pad.ride': 'Ride Cymbal',
+  'pad.rided': 'For choruses',
+  'pad.hihat': 'Hi-Hat',
+  'pad.hihatd': 'Right hand (1-2-3-4)',
+  'pad.snare': 'Snare ("CRACK")',
+  'pad.snared': 'Left hand (2 & 4)',
+  'pad.kick': 'Kick ("BOOM")',
+  'pad.kickd': 'Right foot (1 & 3)',
+  'pad.floor': 'Floor Tom (Low)',
+  'pad.floord': 'End of fills',
+
+  'gh.kicker': 'GitHub Projects Menu',
+  'gh.title': '4 Free Trainers to Level Up Your Drumming',
+  'gh.sub': 'All four projects are live on the author’s GitHub (<strong>welles-abreu</strong>) with Portuguese & English support. See what each one does:',
+  'gh.openApp': 'Open Online App ↗',
+  'gh.viewCode': 'GitHub Code',
+
+  'p1.badge': 'Project 1 • Hands & Basics',
+  'p1.sub': 'Master of Rudiments',
+  'p1.desc': '<strong>In plain English:</strong> It’s a gym for your hands. Before playing the whole kit, drummers train simple right/left sticking patterns (called <em>rudiments</em>) to build control and speed.',
+  'p1.l1': '✅ <strong>100 progressive exercises</strong> from zero to advanced.',
+  'p1.l2': '✅ Easy BPM speed control and exercise search.',
+  'p1.l3': '✅ Button to mark each exercise as mastered.',
+
+  'p2.badge': 'Project 2 • Transitions',
+  'p2.title': 'Drum Fill Trainer',
+  'p2.desc': '<strong>In plain English:</strong> A "fill" is that exciting roll around the drums right before a chorus. This app teaches <strong>100 drum fills</strong> without letting you lose the beat.',
+  'p2.l1': '✅ <strong>Fill Only</strong> or <strong>Musical Context</strong> mode (3 bars groove + fill + crash).',
+  'p2.l2': '✅ Tracks your max BPM speed record on every fill.',
+  'p2.l3': '✅ Save and export your progress anytime.',
+
+  'p3.badge': 'Project 3 • Repertoire',
+  'p3.title': 'Rock Drum Trainer',
+  'p3.desc': '<strong>In plain English:</strong> Time to play real rock beats! Features <strong>100 rock songs</strong> sorted by length and difficulty, starting with classics like <em>We Will Rock You</em>.',
+  'p3.l1': '✅ Choose between <strong>Level 1, 2, or 3</strong> on the same song.',
+  'p3.l2': '✅ <strong>Loop A-B</strong> to repeat only the tricky section.',
+  'p3.l3': '✅ Built-in metronome and option to mute the guide track.',
+
+  'p4.badge': 'Project 4 • Full Song',
+  'p4.desc': '<strong>In plain English:</strong> A dedicated studio for one iconic song: <em>"Epic"</em> by Faith No More (87 BPM). Shows you exactly what to hit in every measure from start to finish.',
+  'p4.l1': '✅ <strong>Simplified Mode</strong> (beginner-friendly) and <strong>Original Mode</strong>.',
+  'p4.l2': '✅ Step measure by measure and use <strong>Auto +2 BPM</strong> to speed up gradually.',
+  'p4.l3': '✅ Even includes a built-in video recorder for your practice!',
+
+  'info.kicker': 'Behind the Scenes',
+  'info.title': 'Infographic: The Portal, Projects & AI/Agents Workflow',
+  'info.sub': 'See visually how this portal and the 4 menu apps were built using Artificial Intelligence and autonomous Agents.',
+  'info.imgLabel': '🖼️ Illustrated Infographic (High Resolution)',
+  'info.dlBtn': '⬇ Download Infographic (JPG)',
+  'info.aiTitle': 'How AI and Agents Built Everything Step by Step',
+  'ai.s1t': 'Human Idea & Pedagogy',
+  'ai.s1d': 'The author set the goal: <strong>teach drums to total beginners</strong> using plain language and real practice instead of heavy theory.',
+  'ai.s2t': 'Pedagogical Agent',
+  'ai.s2d': 'Structured the 4-step path: <em>Hands (Rudiments) → Fills → Rock Grooves → Full Song (Epic)</em>, creating 300+ progressive lessons.',
+  'ai.s3t': 'Browser Audio Agent',
+  'ai.s3d': 'Instead of heavy MP3 files, programmed the <strong>Web Audio API</strong> to synthesize kick, snare, cymbals, and metronome in real time.',
+  'ai.s4t': 'UI & Publishing Agent',
+  'ai.s4d': 'Designed clear visual counters, bilingual PT/EN support, and published everything for free on <strong>GitHub Pages</strong>.',
+
+  'tbl.title': 'Creation Summary for Each Menu Project',
+  'tbl.h1': 'Project',
+  'tbl.h2': 'Problem Solved',
+  'tbl.h3': 'What AI Built',
+  'tbl.r1a': 'Beginners don’t know where to start, history, posture, or sheet music.',
+  'tbl.r1b': 'Jargon-free bilingual guide, SVG illustrations, virtual drums, infographic & video tutorial.',
+  'tbl.r2a': 'Stiff hands and lack of right/left coordination.',
+  'tbl.r2b': '100-rudiment engine with search, BPM control, and mastery tracking.',
+  'tbl.r3a0': 'Drum Fill Trainer',
+  'tbl.r3a': 'Students lose the beat when trying to play a drum fill.',
+  'tbl.r3b': '100 fills with "Musical Context" mode (3 groove bars + fill + crash) & BPM records.',
+  'tbl.r4a0': 'Rock Drum Trainer',
+  'tbl.r4a': 'Low motivation when practicing only isolated drills.',
+  'tbl.r4b': 'Catalog of 100 rock songs with 3 levels, A-B Loop, and metronome.',
+  'tbl.r5a': 'Playing a full song feels impossible at first.',
+  'tbl.r5b': 'Measure-by-measure studio with Simplified Mode, Auto +2 BPM & video recorder.',
+
+  'vid.kicker': 'Step-by-Step Video Guide',
+  'vid.title': 'Video Tutorial: How to Use the Portal & All 4 Projects',
+  'vid.sub': 'Press play below for an animated, voice-narrated walkthrough (in Portuguese or English based on your language toggle) showing every screen.',
+  'vid.bigPlay': '▶ Watch Video Tutorial',
+  'vid.play': '▶ Play',
+  'vid.restart': '↺ Restart',
+  'vid.voice': '🔊 Voice Narration',
+  'vid.sfx': '🥁 Drum Sounds',
+  'vid.export': '⬇ Record & Download Video (.webm)',
+  'vid.statusIdle': 'Click Play or choose a chapter below to start.',
+  'vid.ch0': '1. Welcome to the Portal',
+  'vid.ch1': '2. Virtual Drums (1-2-3-4)',
+  'vid.ch2': '3. DrumPad Academy',
+  'vid.ch3': '4. Drum Fill Trainer',
+  'vid.ch4': '5. Rock Drum Trainer',
+  'vid.ch5': '6. Faith No More: Epic & AI',
+
+  'footer.sub': 'Beginner Learning Portal',
+  'footer.desc': 'Integrated with <a href="https://github.com/welles-abreu" target="_blank" rel="noopener noreferrer">github.com/welles-abreu</a> projects. Built with AI & Agents.',
+  'footer.f2': 'Drum Fill Trainer',
+  'footer.f3': 'Rock Drum Trainer',
+};
+
+function applyLanguage(lang) {
+  currentLang = lang === 'en' ? 'en' : 'pt';
+  document.documentElement.lang = currentLang === 'en' ? 'en' : 'pt-BR';
+  document.title = currentLang === 'en'
+    ? 'Bateria Zero — Beginner Drum Learning Portal'
+    : 'Bateria Zero — Portal de Aprendizagem para Iniciantes';
+
+  document.getElementById('btnLangPt')?.classList.toggle('active', currentLang === 'pt');
+  document.getElementById('btnLangEn')?.classList.toggle('active', currentLang === 'en');
+
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    if (currentLang === 'en' && enDict[key]) {
+      el.textContent = enDict[key];
+    } else if (ptOriginals.text.has(el)) {
+      el.textContent = ptOriginals.text.get(el);
+    }
+  });
+
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-html');
+    if (currentLang === 'en' && enDict[key]) {
+      el.innerHTML = enDict[key];
+    } else if (ptOriginals.html.has(el)) {
+      el.innerHTML = ptOriginals.html.get(el);
+    }
+  });
+
+  // Atualiza links dos 4 apps no GitHub Pages para passar ?lang=en quando em Inglês
+  document.querySelectorAll('a[data-app-url]').forEach((a) => {
+    const base = a.getAttribute('data-app-url');
+    a.href = currentLang === 'en' ? `${base}?lang=en` : base;
+  });
+
+  try {
+    localStorage.setItem('bateria_zero_lang', currentLang);
+  } catch (_) {}
+
+  if (typeof renderVideoFrame === 'function') {
+    renderVideoFrame(videoElapsed);
+  }
+}
+
+document.getElementById('btnLangPt')?.addEventListener('click', () => applyLanguage('pt'));
+document.getElementById('btnLangEn')?.addEventListener('click', () => applyLanguage('en'));
+
+// ==========================================
+// 3. Motor de Áudio da Bateria (Web Audio API)
 // ==========================================
 let audioCtx = null;
 let masterGain = null;
@@ -154,8 +523,24 @@ function playDrumSound(type, volume = 1) {
   }
 }
 
+// Botão de ouvir exemplo na Ilustração de Partitura
+const btnPlaySheetExample = document.getElementById('btnPlaySheetExample');
+if (btnPlaySheetExample) {
+  btnPlaySheetExample.addEventListener('click', () => {
+    ensureAudio();
+    const stepMs = 600; // ~100 BPM
+    [0, 1, 2, 3].forEach((beat) => {
+      setTimeout(() => {
+        playDrumSound('hihat', 0.8);
+        if (beat === 0 || beat === 2) playDrumSound('kick', 0.95);
+        if (beat === 1 || beat === 3) playDrumSound('snare', 0.85);
+      }, beat * stepMs);
+    });
+  });
+}
+
 // ==========================================
-// 3. Bateria Virtual Interativa & Levada 1-2-3-4
+// 4. Bateria Virtual Interativa & Levada 1-2-3-4
 // ==========================================
 const padElements = document.querySelectorAll('.drum-pad');
 const lastHitLabel = document.getElementById('lastHitLabel');
@@ -164,14 +549,26 @@ const portalBpmInput = document.getElementById('portalBpm');
 const portalBpmVal = document.getElementById('portalBpmVal');
 
 const soundLabels = {
-  kick: 'Bumbo ("TUM") — Pé direito',
-  snare: 'Caixa ("TÁ") — Mão esquerda',
-  hihat: 'Chimbal ("TSI") — Mão direita',
-  tom1: 'Tom 1 (Agudo)',
-  tom2: 'Tom 2 (Médio)',
-  floor: 'Surdo (Grave)',
-  crash: 'Prato de Ataque',
-  ride: 'Prato de Condução',
+  pt: {
+    kick: 'Bumbo ("TUM") — Pé direito',
+    snare: 'Caixa ("TÁ") — Mão esquerda',
+    hihat: 'Chimbal ("TSI") — Mão direita',
+    tom1: 'Tom 1 (Agudo)',
+    tom2: 'Tom 2 (Médio)',
+    floor: 'Surdo (Grave)',
+    crash: 'Prato de Ataque',
+    ride: 'Prato de Condução',
+  },
+  en: {
+    kick: 'Kick ("BOOM") — Right foot',
+    snare: 'Snare ("CRACK") — Left hand',
+    hihat: 'Hi-Hat ("TSI") — Right hand',
+    tom1: 'Tom 1 (High)',
+    tom2: 'Tom 2 (Mid)',
+    floor: 'Floor Tom (Low)',
+    crash: 'Crash Cymbal',
+    ride: 'Ride Cymbal',
+  },
 };
 
 function triggerPad(sound) {
@@ -181,8 +578,9 @@ function triggerPad(sound) {
     el.classList.add('hit');
     setTimeout(() => el.classList.remove('hit'), 120);
   }
-  if (lastHitLabel && soundLabels[sound]) {
-    lastHitLabel.textContent = `🎵 Você tocou: ${soundLabels[sound]}`;
+  if (lastHitLabel && soundLabels[currentLang][sound]) {
+    const prefix = currentLang === 'en' ? '🎵 You played:' : '🎵 Você tocou:';
+    lastHitLabel.textContent = `${prefix} ${soundLabels[currentLang][sound]}`;
   }
 }
 
@@ -225,13 +623,17 @@ function startStopDemoBeat() {
     clearInterval(demoTimer);
     demoTimer = null;
     updateBeatDots(0);
-    btnDemoBeat.textContent = '▶ Ouvir Primeira Levada (1-2-3-4)';
+    btnDemoBeat.textContent = currentLang === 'en'
+      ? '▶ Play First Groove (1-2-3-4)'
+      : '▶ Ouvir Primeira Levada (1-2-3-4)';
     return;
   }
 
   ensureAudio();
   demoStep = 0;
-  btnDemoBeat.textContent = '⏹ Parar Levada Automática';
+  btnDemoBeat.textContent = currentLang === 'en'
+    ? '⏹ Stop Automatic Groove'
+    : '⏹ Parar Levada Automática';
 
   const runTick = () => {
     const beat = (demoStep % 4) + 1;
@@ -263,7 +665,7 @@ if (portalBpmInput) {
 }
 
 // ==========================================
-// 4. Vídeo Tutorial Animado & Narrado (Canvas)
+// 5. Vídeo Tutorial Animado & Narrado (PT / EN)
 // ==========================================
 const canvas = document.getElementById('tutorialCanvas');
 const ctx2d = canvas ? canvas.getContext('2d') : null;
@@ -280,83 +682,159 @@ const btnExportVideo = document.getElementById('btnExportVideo');
 const videoStatusMsg = document.getElementById('videoStatusMsg');
 const chapterBtns = document.querySelectorAll('.chapter-btn');
 
-const CHAPTER_DURATION = 14; // segundos por capítulo
-const TOTAL_DURATION = CHAPTER_DURATION * 6; // 84 segundos
+const CHAPTER_DURATION = 14;
+const TOTAL_DURATION = CHAPTER_DURATION * 6;
 
-const chapters = [
-  {
-    title: '1. Bem-vindo ao Portal Bateria Zero',
-    accent: '#f59e0b',
-    badge: 'PRIMEIROS PASSOS',
-    narration: 'Bem-vindo ao Portal Bateria Zero! Aqui você aprende bateria do início com linguagem simples, sem precisar ter uma bateria em casa.',
-    bullets: [
-      'Conheça as 3 peças principais: Bumbo, Caixa e Chimbal',
-      'Aprenda a segurar as baquetas sem tensão',
-      'Siga o roteiro de 4 semanas integrado aos 4 apps do GitHub',
-    ],
-    urlPreview: 'Portal Bateria Zero • Primeiros Passos',
-  },
-  {
-    title: '2. Bateria Virtual: Contando 1, 2, 3, 4',
-    accent: '#fbbf24',
-    badge: 'PRÁTICA IMEDIATA',
-    narration: 'Na Bateria Virtual, clique nas peças ou use o teclado. Para fazer sua primeira levada, conte até quatro: bumbo no um e três, caixa no dois e quatro.',
-    bullets: [
-      'Espaço = Bumbo ("TUM") nos tempos 1 e 3',
-      'Tecla S = Caixa ("TÁ") nos tempos 2 e 4',
-      'Tecla A = Chimbal ("TSI") em todos os tempos',
-    ],
-    urlPreview: 'Bateria Virtual • Levada Automática (75 BPM)',
-  },
-  {
-    title: '3. Projeto 1: DrumPad Academy (Rudimentos)',
-    accent: '#f59e0b',
-    badge: 'GITHUB: BateriaRudimentos',
-    narration: 'No menu Projetos no GitHub, o primeiro passo é o DrumPad Academy. Ele traz cem exercícios para soltar as mãos alternando direita e esquerda.',
-    bullets: [
-      '100 rudimentos progressivos do básico ao avançado',
-      'Ajuste a velocidade (BPM) bem devagar no começo',
-      'Marque cada exercício como dominado conforme evolui',
-    ],
-    urlPreview: 'welles-abreu.github.io/BateriaRudimentos/',
-  },
-  {
-    title: '4. Projeto 2: Treinador de Viradas',
-    accent: '#3b82f6',
-    badge: 'GITHUB: BateriaViradas',
-    narration: 'O segundo projeto é o Treinador de Viradas. Ele ensina cem viradas pelos tambores com o modo Contexto Musical, para você nunca se perder no tempo.',
-    bullets: [
-      'Modo Só a Virada ou Contexto Musical (3 ritmos + virada)',
-      'Salva seu recorde de velocidade (BPM máximo)',
-      'Exporte e guarde seu progresso quando quiser',
-    ],
-    urlPreview: 'welles-abreu.github.io/BateriaViradas/',
-  },
-  {
-    title: '5. Projeto 3: Treinador de Bateria Rock',
-    accent: '#10b981',
-    badge: 'GITHUB: BateriaRock',
-    narration: 'O terceiro projeto é o Treinador de Bateria Rock. São cem músicas clássicas com três níveis de dificuldade e Loop A-B para repetir trechos.',
-    bullets: [
-      '100 músicas de rock separadas por tamanho e nível',
-      'Nível 1 (fácil), Nível 2 (médio) e Nível 3 (completo)',
-      'Loop A-B e metrônomo para treinar sem pressa',
-    ],
-    urlPreview: 'welles-abreu.github.io/BateriaRock/',
-  },
-  {
-    title: '6. Projeto 4: Faith No More — Epic & IA',
-    accent: '#f43f5e',
-    badge: 'GITHUB: epic-drum-trainer',
-    narration: 'Por fim, toque uma música inteira no estúdio da música Epic, do Faith No More! Tudo foi construído com inteligência artificial e agentes para facilitar seu aprendizado.',
-    bullets: [
-      'Modo Simplificado para iniciantes e Modo Original',
-      'Avance compasso por compasso com Auto +2 BPM',
-      'Criado com Agentes de IA: didática, áudio e código aberto',
-    ],
-    urlPreview: 'welles-abreu.github.io/epic-drum-trainer/',
-  },
-];
+const chaptersByLang = {
+  pt: [
+    {
+      title: '1. Bem-vindo ao Portal Bateria Zero',
+      accent: '#f59e0b',
+      badge: 'PRIMEIROS PASSOS',
+      narration: 'Bem-vindo ao Portal Bateria Zero! Aqui você aprende a história da bateria, postura, leitura de partitura e pratica sem precisar de bateria em casa.',
+      bullets: [
+        'Conheça a história, variações e diferença acústica vs eletrônica',
+        'Veja ilustrações de postura, pegada na baqueta e partitura',
+        'Siga o roteiro de 4 semanas integrado aos 4 apps do GitHub',
+      ],
+      urlPreview: 'Portal Bateria Zero • Primeiros Passos',
+    },
+    {
+      title: '2. Bateria Virtual: Contando 1, 2, 3, 4',
+      accent: '#fbbf24',
+      badge: 'PRÁTICA IMEDIATA',
+      narration: 'Na Bateria Virtual, clique nas peças ou use o teclado. Para fazer sua primeira levada, conte até quatro: bumbo no um e três, caixa no dois e quatro.',
+      bullets: [
+        'Espaço = Bumbo ("TUM") nos tempos 1 e 3',
+        'Tecla S = Caixa ("TÁ") nos tempos 2 e 4',
+        'Tecla A = Chimbal ("TSI") em todos os tempos',
+      ],
+      urlPreview: 'Bateria Virtual • Levada Automática (75 BPM)',
+    },
+    {
+      title: '3. Projeto 1: DrumPad Academy (Rudimentos)',
+      accent: '#f59e0b',
+      badge: 'GITHUB: BateriaRudimentos',
+      narration: 'No menu Projetos no GitHub, o primeiro passo é o DrumPad Academy. Ele traz cem exercícios para soltar as mãos alternando direita e esquerda.',
+      bullets: [
+        '100 rudimentos progressivos do básico ao avançado',
+        'Ajuste a velocidade (BPM) bem devagar no começo',
+        'Marque cada exercício como dominado conforme evolui',
+      ],
+      urlPreview: 'welles-abreu.github.io/BateriaRudimentos/',
+    },
+    {
+      title: '4. Projeto 2: Treinador de Viradas',
+      accent: '#3b82f6',
+      badge: 'GITHUB: BateriaViradas',
+      narration: 'O segundo projeto é o Treinador de Viradas. Ele ensina cem viradas pelos tambores com o modo Contexto Musical, para você nunca se perder no tempo.',
+      bullets: [
+        'Modo Só a Virada ou Contexto Musical (3 ritmos + virada)',
+        'Salva seu recorde de velocidade (BPM máximo)',
+        'Exporte e guarde seu progresso quando quiser',
+      ],
+      urlPreview: 'welles-abreu.github.io/BateriaViradas/',
+    },
+    {
+      title: '5. Projeto 3: Treinador de Bateria Rock',
+      accent: '#10b981',
+      badge: 'GITHUB: BateriaRock',
+      narration: 'O terceiro projeto é o Treinador de Bateria Rock. São cem músicas clássicas com três níveis de dificuldade e Loop A-B para repetir trechos.',
+      bullets: [
+        '100 músicas de rock separadas por tamanho e nível',
+        'Nível 1 (fácil), Nível 2 (médio) e Nível 3 (completo)',
+        'Loop A-B e metrônomo para treinar sem pressa',
+      ],
+      urlPreview: 'welles-abreu.github.io/BateriaRock/',
+    },
+    {
+      title: '6. Projeto 4: Faith No More — Epic & IA',
+      accent: '#f43f5e',
+      badge: 'GITHUB: epic-drum-trainer',
+      narration: 'Por fim, toque uma música inteira no estúdio da música Epic, do Faith No More! Tudo foi construído com inteligência artificial e agentes para facilitar seu aprendizado.',
+      bullets: [
+        'Modo Simplificado para iniciantes e Modo Original',
+        'Avance compasso por compasso com Auto +2 BPM',
+        'Criado com Agentes de IA: didática, áudio e código aberto',
+      ],
+      urlPreview: 'welles-abreu.github.io/epic-drum-trainer/',
+    },
+  ],
+  en: [
+    {
+      title: '1. Welcome to Bateria Zero Portal',
+      accent: '#f59e0b',
+      badge: 'FIRST STEPS',
+      narration: 'Welcome to Bateria Zero! Learn drum history, posture, drum sheet music, and practice right in your browser without owning a drum kit.',
+      bullets: [
+        'Explore drum history, kit types & acoustic vs electronic',
+        'Visual guides for posture, stick grip, and sheet music',
+        'Follow the 4-week plan connected to 4 GitHub apps',
+      ],
+      urlPreview: 'Bateria Zero Portal • First Steps',
+    },
+    {
+      title: '2. Virtual Drums: Counting 1, 2, 3, 4',
+      accent: '#fbbf24',
+      badge: 'HANDS-ON PRACTICE',
+      narration: 'On the Virtual Drums, click any pad or use your keyboard. For your first groove, count to four: kick on 1 and 3, snare on 2 and 4.',
+      bullets: [
+        'Spacebar = Kick ("BOOM") on beats 1 and 3',
+        'Key S = Snare ("CRACK") on beats 2 and 4',
+        'Key A = Hi-Hat ("TSI") on all four beats',
+      ],
+      urlPreview: 'Virtual Drums • Automatic Groove (75 BPM)',
+    },
+    {
+      title: '3. Project 1: DrumPad Academy (Rudiments)',
+      accent: '#f59e0b',
+      badge: 'GITHUB: BateriaRudimentos',
+      narration: 'In the GitHub Projects menu, step one is DrumPad Academy. It offers 100 exercises to loosen your hands alternating right and left.',
+      bullets: [
+        '100 progressive rudiments from beginner to pro',
+        'Start slow with the easy BPM speed slider',
+        'Mark each exercise as mastered as you improve',
+      ],
+      urlPreview: 'welles-abreu.github.io/BateriaRudimentos/?lang=en',
+    },
+    {
+      title: '4. Project 2: Drum Fill Trainer',
+      accent: '#3b82f6',
+      badge: 'GITHUB: BateriaViradas',
+      narration: 'Project two is the Drum Fill Trainer. Learn 100 drum fills with Musical Context mode so you never lose the beat during transitions.',
+      bullets: [
+        'Fill Only or Musical Context (3 groove bars + fill)',
+        'Tracks your personal max BPM speed record',
+        'Export and save your progress anytime',
+      ],
+      urlPreview: 'welles-abreu.github.io/BateriaViradas/?lang=en',
+    },
+    {
+      title: '5. Project 3: Rock Drum Trainer',
+      accent: '#10b981',
+      badge: 'GITHUB: BateriaRock',
+      narration: 'Project three is the Rock Drum Trainer. Practice 100 classic rock songs with three difficulty levels and A-B Loop for tricky sections.',
+      bullets: [
+        '100 rock songs sorted by length and difficulty',
+        'Level 1 (easy), Level 2 (medium), and Level 3 (full)',
+        'A-B Loop and metronome for relaxed practice',
+      ],
+      urlPreview: 'welles-abreu.github.io/BateriaRock/?lang=en',
+    },
+    {
+      title: '6. Project 4: Faith No More — Epic & AI',
+      accent: '#f43f5e',
+      badge: 'GITHUB: epic-drum-trainer',
+      narration: 'Finally, play a full song in the Faith No More Epic studio! Everything was built with Artificial Intelligence and Agents to make learning easy.',
+      bullets: [
+        'Simplified Mode for beginners and Original Mode',
+        'Step measure by measure with Auto +2 BPM',
+        'Built with AI Agents: pedagogy, browser audio & open code',
+      ],
+      urlPreview: 'welles-abreu.github.io/epic-drum-trainer/?lang=en',
+    },
+  ],
+};
 
 let isPlayingVideo = false;
 let videoElapsed = 0;
@@ -376,8 +854,9 @@ function speakChapter(idx) {
   if (!chkNarration || !chkNarration.checked) return;
   if (!('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
+  const chapters = chaptersByLang[currentLang];
   const utter = new SpeechSynthesisUtterance(chapters[idx].narration);
-  utter.lang = 'pt-BR';
+  utter.lang = currentLang === 'en' ? 'en-US' : 'pt-BR';
   utter.rate = 1.03;
   window.speechSynthesis.speak(utter);
 }
@@ -398,6 +877,7 @@ function drawRoundedRect(ctx, x, y, w, h, r, fill, stroke) {
 
 function renderVideoFrame(timeSec) {
   if (!ctx2d) return;
+  const chapters = chaptersByLang[currentLang];
   const W = canvas.width;
   const H = canvas.height;
   const chIdx = Math.min(chapters.length - 1, Math.floor(timeSec / CHAPTER_DURATION));
@@ -405,20 +885,17 @@ function renderVideoFrame(timeSec) {
   const localT = timeSec - chIdx * CHAPTER_DURATION;
   const pulse = 0.5 + 0.5 * Math.sin(localT * 4.5);
 
-  // Fundo estilo estúdio
   const grad = ctx2d.createLinearGradient(0, 0, W, H);
   grad.addColorStop(0, '#090d16');
   grad.addColorStop(1, '#121b2e');
   ctx2d.fillStyle = grad;
   ctx2d.fillRect(0, 0, W, H);
 
-  // Brilho suave de destaque
   ctx2d.fillStyle = ch.accent + '22';
   ctx2d.beginPath();
   ctx2d.arc(W * 0.78, H * 0.35, 220 + pulse * 18, 0, Math.PI * 2);
   ctx2d.fill();
 
-  // Barra superior simulando navegador
   drawRoundedRect(ctx2d, 48, 34, W - 96, 56, 14, '#161f32', 'rgba(148,163,184,0.22)');
   ctx2d.fillStyle = '#ef4444'; ctx2d.beginPath(); ctx2d.arc(78, 62, 7, 0, Math.PI * 2); ctx2d.fill();
   ctx2d.fillStyle = '#f59e0b'; ctx2d.beginPath(); ctx2d.arc(102, 62, 7, 0, Math.PI * 2); ctx2d.fill();
@@ -428,18 +905,15 @@ function renderVideoFrame(timeSec) {
   ctx2d.font = '600 20px Inter, sans-serif';
   ctx2d.fillText(ch.urlPreview, 160, 69);
 
-  // Badge do capítulo
-  drawRoundedRect(ctx2d, 56, 118, 310, 38, 999, ch.accent + '26', ch.accent);
+  drawRoundedRect(ctx2d, 56, 118, 330, 38, 999, ch.accent + '26', ch.accent);
   ctx2d.fillStyle = ch.accent;
   ctx2d.font = '700 17px Inter, sans-serif';
   ctx2d.fillText(ch.badge, 76, 143);
 
-  // Título do capítulo
   ctx2d.fillStyle = '#f8fafc';
-  ctx2d.font = '700 40px Space Grotesk, Inter, sans-serif';
+  ctx2d.font = '700 38px Space Grotesk, Inter, sans-serif';
   ctx2d.fillText(ch.title, 56, 206);
 
-  // Lista de pontos (aparecendo em sequência)
   ch.bullets.forEach((b, i) => {
     const appear = Math.min(1, Math.max(0, (localT - i * 1.4) / 0.5));
     ctx2d.save();
@@ -449,22 +923,22 @@ function renderVideoFrame(timeSec) {
     ctx2d.font = '700 22px Inter, sans-serif';
     ctx2d.fillText('✓', 78, 278 + i * 76);
     ctx2d.fillStyle = '#e2e8f0';
-    ctx2d.font = '500 21px Inter, sans-serif';
+    ctx2d.font = '500 20px Inter, sans-serif';
     ctx2d.fillText(b, 112, 278 + i * 76);
     ctx2d.restore();
   });
 
-  // Painel direito interativo animado por capítulo
   drawRoundedRect(ctx2d, 745, 130, 480, 390, 20, '#0f1626', 'rgba(148,163,184,0.25)');
-  const beatIdx = Math.floor(localT * 1.5) % 4; // 0..3
+  const beatIdx = Math.floor(localT * 1.5) % 4;
 
   ctx2d.fillStyle = '#94a3b8';
   ctx2d.font = '700 16px Inter, sans-serif';
-  ctx2d.fillText('DEMONSTRAÇÃO VISUAL', 775, 168);
+  ctx2d.fillText(currentLang === 'en' ? 'VISUAL DEMO' : 'DEMONSTRAÇÃO VISUAL', 775, 168);
 
   if (chIdx === 1 || chIdx === 2) {
-    // 4 pads/tempos animando
-    const labels = chIdx === 1 ? ['1: BUMBO', '2: CAIXA', '3: BUMBO', '4: CAIXA'] : ['1: DIR (R)', '2: ESQ (L)', '3: DIR (R)', '4: ESQ (L)'];
+    const labels = chIdx === 1
+      ? (currentLang === 'en' ? ['1: KICK', '2: SNARE', '3: KICK', '4: SNARE'] : ['1: BUMBO', '2: CAIXA', '3: BUMBO', '4: CAIXA'])
+      : (currentLang === 'en' ? ['1: RIGHT (R)', '2: LEFT (L)', '3: RIGHT (R)', '4: LEFT (L)'] : ['1: DIR (R)', '2: ESQ (L)', '3: DIR (R)', '4: ESQ (L)']);
     for (let i = 0; i < 4; i++) {
       const col = i % 2;
       const row = Math.floor(i / 2);
@@ -473,11 +947,10 @@ function renderVideoFrame(timeSec) {
       const active = i === beatIdx;
       drawRoundedRect(ctx2d, px, py, 195, 115, 14, active ? ch.accent : '#161f32', active ? '#ffffff' : 'rgba(148,163,184,0.25)');
       ctx2d.fillStyle = active ? '#0b0f19' : '#f8fafc';
-      ctx2d.font = '700 22px Inter, sans-serif';
-      ctx2d.fillText(labels[i], px + 24, py + 65);
+      ctx2d.font = '700 21px Inter, sans-serif';
+      ctx2d.fillText(labels[i], px + 22, py + 65);
     }
   } else {
-    // Barra de compassos + botão em destaque
     for (let i = 0; i < 4; i++) {
       const active = i === beatIdx;
       drawRoundedRect(ctx2d, 778 + i * 106, 210, 94, 94, 14, active ? ch.accent : '#161f32', 'rgba(148,163,184,0.25)');
@@ -487,11 +960,13 @@ function renderVideoFrame(timeSec) {
     }
     drawRoundedRect(ctx2d, 778, 340, 412, 64, 14, '#161f32', ch.accent);
     ctx2d.fillStyle = '#f8fafc';
-    ctx2d.font = '600 20px Inter, sans-serif';
-    ctx2d.fillText(chIdx === 5 ? 'Modo Simplificado • Auto +2 BPM' : 'Clique no Menu "Projetos no GitHub"', 805, 379);
+    ctx2d.font = '600 19px Inter, sans-serif';
+    const ctaTxt = chIdx === 5
+      ? (currentLang === 'en' ? 'Simplified Mode • Auto +2 BPM' : 'Modo Simplificado • Auto +2 BPM')
+      : (currentLang === 'en' ? 'Open via "GitHub Projects" Menu' : 'Clique no Menu "Projetos no GitHub"');
+    ctx2d.fillText(ctaTxt, 805, 379);
   }
 
-  // Cursor animado apontando
   const curX = 830 + Math.sin(localT * 1.8) * 110;
   const curY = 270 + Math.cos(localT * 1.4) * 55;
   ctx2d.fillStyle = '#ffffff';
@@ -506,11 +981,10 @@ function renderVideoFrame(timeSec) {
   ctx2d.closePath();
   ctx2d.fill();
 
-  // Legenda em Português na base
   drawRoundedRect(ctx2d, 48, H - 130, W - 96, 92, 14, 'rgba(5, 8, 17, 0.88)', 'rgba(245,158,11,0.35)');
   ctx2d.fillStyle = '#fcd34d';
   ctx2d.font = '700 15px Inter, sans-serif';
-  ctx2d.fillText('LEGENDA', 72, H - 98);
+  ctx2d.fillText(currentLang === 'en' ? 'SUBTITLES' : 'LEGENDA', 72, H - 98);
 
   ctx2d.fillStyle = '#f8fafc';
   ctx2d.font = '500 22px Inter, sans-serif';
@@ -527,7 +1001,6 @@ function renderVideoFrame(timeSec) {
   ctx2d.fillText(line1, 72, H - 68);
   if (line2) ctx2d.fillText(line2, 72, H - 42);
 
-  // Atualiza barra de progresso e capítulos
   if (videoSeek) videoSeek.value = String((timeSec / TOTAL_DURATION) * 100);
   if (videoCurrentTime) videoCurrentTime.textContent = formatSec(timeSec);
   chapterBtns.forEach((b, idx) => b.classList.toggle('active', idx === chIdx));
@@ -540,11 +1013,14 @@ function tickVideo(ts) {
   lastFrameTs = ts;
   videoElapsed += dt;
 
+  const chapters = chaptersByLang[currentLang];
   if (videoElapsed >= TOTAL_DURATION) {
     videoElapsed = TOTAL_DURATION;
     renderVideoFrame(videoElapsed);
     pauseVideo();
-    videoStatusMsg.textContent = '✅ Vídeo tutorial concluído! Você pode reiniciar ou abrir qualquer projeto no menu.';
+    videoStatusMsg.textContent = currentLang === 'en'
+      ? '✅ Video tutorial finished! Restart or open any project from the menu.'
+      : '✅ Vídeo tutorial concluído! Você pode reiniciar ou abrir qualquer projeto no menu.';
     return;
   }
 
@@ -552,10 +1028,9 @@ function tickVideo(ts) {
   if (chIdx !== lastSpokenChapter) {
     lastSpokenChapter = chIdx;
     speakChapter(chIdx);
-    videoStatusMsg.textContent = `Reproduzindo: ${chapters[chIdx].title}`;
+    videoStatusMsg.textContent = `${currentLang === 'en' ? 'Playing:' : 'Reproduzindo:'} ${chapters[chIdx].title}`;
   }
 
-  // Efeito sonoro sutil de bateria a cada batida do vídeo
   const globalBeat = Math.floor(videoElapsed * 1.5);
   if (globalBeat !== lastSfxBeat) {
     lastSfxBeat = globalBeat;
@@ -576,7 +1051,8 @@ function playVideo() {
   isPlayingVideo = true;
   lastFrameTs = null;
   if (videoOverlayPlay) videoOverlayPlay.classList.add('hidden');
-  if (btnVideoPlayPause) btnVideoPlayPause.textContent = '⏸ Pausar';
+  if (btnVideoPlayPause) btnVideoPlayPause.textContent = currentLang === 'en' ? '⏸ Pause' : '⏸ Pausar';
+  const chapters = chaptersByLang[currentLang];
   const chIdx = Math.min(chapters.length - 1, Math.floor(videoElapsed / CHAPTER_DURATION));
   if (chIdx !== lastSpokenChapter) {
     lastSpokenChapter = chIdx;
@@ -589,7 +1065,7 @@ function pauseVideo() {
   isPlayingVideo = false;
   if (rafId) cancelAnimationFrame(rafId);
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  if (btnVideoPlayPause) btnVideoPlayPause.textContent = '▶ Continuar';
+  if (btnVideoPlayPause) btnVideoPlayPause.textContent = currentLang === 'en' ? '▶ Resume' : '▶ Continuar';
 }
 
 function jumpToChapter(idx) {
@@ -597,10 +1073,11 @@ function jumpToChapter(idx) {
   lastSpokenChapter = -1;
   lastSfxBeat = -1;
   renderVideoFrame(videoElapsed);
+  const chapters = chaptersByLang[currentLang];
   if (isPlayingVideo) {
     lastSpokenChapter = idx;
     speakChapter(idx);
-    videoStatusMsg.textContent = `Reproduzindo: ${chapters[idx].title}`;
+    videoStatusMsg.textContent = `${currentLang === 'en' ? 'Playing:' : 'Reproduzindo:'} ${chapters[idx].title}`;
   } else {
     playVideo();
   }
@@ -635,13 +1112,14 @@ if (canvas) {
     }
   });
 
-  // Gravação e download do vídeo (.webm) direto do navegador
   let recorder = null;
   let recordedChunks = [];
 
   btnExportVideo?.addEventListener('click', () => {
     if (!window.MediaRecorder || !canvas.captureStream) {
-      videoStatusMsg.textContent = 'Seu navegador não suporta gravação automática de vídeo (.webm). Use Chrome ou Edge.';
+      videoStatusMsg.textContent = currentLang === 'en'
+        ? 'Your browser does not support automatic .webm recording. Use Chrome or Edge.'
+        : 'Seu navegador não suporta gravação automática de vídeo (.webm). Use Chrome ou Edge.';
       return;
     }
 
@@ -674,19 +1152,41 @@ if (canvas) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'video-tutorial-portal-bateria.webm';
+      a.download = currentLang === 'en'
+        ? 'drum-portal-video-tutorial-en.webm'
+        : 'video-tutorial-portal-bateria.webm';
       a.click();
       URL.revokeObjectURL(url);
-      btnExportVideo.textContent = '⬇ Gravar e Baixar Vídeo (.webm)';
-      videoStatusMsg.textContent = '✅ Download do vídeo (.webm) iniciado!';
+      btnExportVideo.textContent = currentLang === 'en'
+        ? '⬇ Record & Download Video (.webm)'
+        : '⬇ Gravar e Baixar Vídeo (.webm)';
+      videoStatusMsg.textContent = currentLang === 'en'
+        ? '✅ Video (.webm) download started!'
+        : '✅ Download do vídeo (.webm) iniciado!';
     };
 
     videoElapsed = 0;
     lastSpokenChapter = -1;
     lastSfxBeat = -1;
     recorder.start();
-    btnExportVideo.textContent = '⏹ Parar Gravação e Baixar';
-    videoStatusMsg.textContent = '🔴 Gravando vídeo tutorial... Clique em "Parar Gravação" quando quiser baixar (ou aguarde terminar).';
+    btnExportVideo.textContent = currentLang === 'en'
+      ? '⏹ Stop Recording & Download'
+      : '⏹ Parar Gravação e Baixar';
+    videoStatusMsg.textContent = currentLang === 'en'
+      ? '🔴 Recording video tutorial... Click "Stop Recording" when ready to download.'
+      : '🔴 Gravando vídeo tutorial... Clique em "Parar Gravação" quando quiser baixar (ou aguarde terminar).';
     if (!isPlayingVideo) playVideo();
   });
 }
+
+// Inicializa idioma via ?lang=en ou localStorage
+(function initLang() {
+  const params = new URLSearchParams(window.location.search);
+  const urlLang = params.get('lang');
+  let saved = 'pt';
+  try {
+    saved = localStorage.getItem('bateria_zero_lang') || 'pt';
+  } catch (_) {}
+  const initial = urlLang === 'en' || urlLang === 'pt' ? urlLang : saved;
+  if (initial === 'en') applyLanguage('en');
+})();
