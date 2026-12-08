@@ -24,7 +24,7 @@
 
       <div class="topbar-right-controls">
         <!-- Seletor de Visualização (PC / Tablet / Celular) -->
-        <div class="view-switcher" role="group" aria-label="Ajustar visualização para tela">
+        <div class="view-switcher tip-target" data-tip="viewSwitcher" role="group" aria-label="Ajustar visualização para tela">
           <button type="button" class="view-btn active" data-view="auto" title="Automático">Auto</button>
           <button type="button" class="view-btn" data-view="desktop" title="Computador">🖥️</button>
           <button type="button" class="view-btn" data-view="tablet" title="Tablet">📱</button>
@@ -32,7 +32,7 @@
         </div>
 
         <!-- Seletor de Idioma PT / EN -->
-        <div class="lang-switcher" role="group" aria-label="Selecionar idioma / Select language">
+        <div class="lang-switcher tip-target" data-tip="langSwitcher" role="group" aria-label="Selecionar idioma / Select language">
           <button type="button" class="lang-btn active" id="btnLangPt" data-lang="pt" title="Português">🇧🇷 PT</button>
           <button type="button" class="lang-btn" id="btnLangEn" data-lang="en" title="English">🇺🇸 EN</button>
         </div>
@@ -124,7 +124,7 @@
           </div>
         </div>
 
-        <div class="hero-card">
+        <div class="hero-card tip-target" data-tip="heroTrail">
           <div class="hero-card-header">
             <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
             <span class="hero-card-title" data-i18n="trail.title">Sua Trilha de Evolução</span>
@@ -262,7 +262,7 @@
         </div>
 
         <!-- Timeline Visual -->
-        <div class="timeline-wrapper">
+        <div class="timeline-wrapper tip-target" data-tip="timeline">
           <h3 class="timeline-heading" data-i18n="tl.heading">Linha do Tempo: Como a Bateria Evoluiu no Mundo</h3>
           <div class="timeline-grid">
             <article class="timeline-card">
@@ -936,7 +936,7 @@
         </div>
 
         <!-- Infográfico Visual Gerado por IA -->
-        <div class="infographic-image-card">
+        <div class="infographic-image-card tip-target" data-tip="infographicImg">
           <div class="infographic-toolbar">
             <span data-i18n="info.imgLabel">🖼️ Infográfico Ilustrado (Alta Resolução)</span>
             <a href="assets/infografico-portal-bateria.jpg" download="infografico-portal-bateria.jpg" class="btn btn-secondary btn-sm" data-i18n="info.dlBtn">⬇ Baixar Infográfico (JPG)</a>
@@ -1026,7 +1026,7 @@
         </div>
 
         <div class="video-studio">
-          <div class="video-stage-wrap">
+          <div class="video-stage-wrap tip-target" data-tip="videoPlayer">
             <canvas id="tutorialCanvas" width="1280" height="720" aria-label="Player do vídeo tutorial animado"></canvas>
             <div class="video-overlay-play" id="videoOverlayPlay">
               <button id="btnBigPlay" class="big-play-btn" data-i18n="vid.bigPlay" aria-label="Iniciar vídeo tutorial">▶ Assistir Vídeo Tutorial</button>
