@@ -357,6 +357,31 @@ const enDict = {
   'footer.desc': 'Integrated with <a href="https://github.com/welles-abreu" target="_blank" rel="noopener noreferrer">github.com/welles-abreu</a> projects. Built with AI & Agents.',
   'footer.f2': 'Drum Fill Trainer',
   'footer.f3': 'Rock Drum Trainer',
+
+  'gm.kicker': '🎮 Your Module Progress',
+  'gm.reset': '↺ Reset Score',
+  'gm.med1': '🥉 Loose Hands',
+  'gm.med2': '🥈 Fill Master',
+  'gm.med3': '🥇 Rock Solid',
+  'gm.med4': '🏆 Stage Legend',
+  'gm.challenge': '🎯 Module Challenge (+100 XP)',
+  'gm.done': '✔ Completed',
+  'gm.q1': 'To build hand control without tension in DrumPad Academy, how should you start rudiments?',
+  'gm.q1a': 'A) At maximum speed right away',
+  'gm.q1b': 'B) Slowly at a low BPM, alternating Right and Left (R-L)',
+  'gm.q1c': 'C) Squeezing the drumstick as hard as possible',
+  'gm.q2': 'In the Drum Fill Trainer, what is "Musical Context" mode for?',
+  'gm.q2a': 'A) Playing 3 groove bars + the fill + crash without losing the beat',
+  'gm.q2b': 'B) Muting all drums to practice silently',
+  'gm.q2c': 'C) Playing only the bass drum without hands',
+  'gm.q3': 'Which feature in Rock Drum Trainer lets you repeat just the tricky part of a song?',
+  'gm.q3a': 'A) Deleting all your stars',
+  'gm.q3b': 'B) The A-B Loop feature',
+  'gm.q3c': 'C) Skipping straight to Level 3 without practicing',
+  'gm.q4': 'If you are a beginner wanting to play "Epic" (Faith No More) to the end without getting lost, how should you start?',
+  'gm.q4a': 'A) In Original Mode straight at 150 BPM',
+  'gm.q4b': 'B) In Simplified Mode, measure by measure, using Auto +2 BPM',
+  'gm.q4c': 'C) Without counting the beats in the measure',
 };
 
 function applyLanguage(lang) {
@@ -399,6 +424,9 @@ function applyLanguage(lang) {
 
   if (typeof renderVideoFrame === 'function') {
     renderVideoFrame(videoElapsed);
+  }
+  if (typeof updateGamificationHUD === 'function') {
+    updateGamificationHUD();
   }
 }
 
@@ -1179,6 +1207,127 @@ if (canvas) {
   });
 }
 
+// ==========================================
+// 6. Gamificação dos Módulos (XP, Medalhas & Desafios)
+// ==========================================
+const GAME_STORAGE_KEY = 'bateria_zero_gamification';
+let completedModules = new Set();
+
+try {
+  const savedGame = JSON.parse(localStorage.getItem(GAME_STORAGE_KEY) || '[]');
+  if (Array.isArray(savedGame)) {
+    savedGame.forEach((m) => completedModules.add(m));
+  }
+} catch (_) {}
+
+function saveGameState() {
+  try {
+    localStorage.setItem(GAME_STORAGE_KEY, JSON.stringify([...completedModules]));
+  } catch (_) {}
+}
+
+function getRankLabel(count) {
+  const ranks = currentLang === 'en'
+    ? [
+        'Level: Curious Beginner',
+        'Level: Rhythm Apprentice',
+        'Level: Garage Drummer',
+        'Level: Rock Contender',
+        'Level: Bateria Zero Master! 🏆',
+      ]
+    : [
+        'Nível: Iniciante Curioso',
+        'Nível: Aprendiz do Ritmo',
+        'Nível: Baterista de Garagem',
+        'Nível: Roqueiro em Evolução',
+        'Nível: Mestre Bateria Zero! 🏆',
+      ];
+  return ranks[Math.min(4, count)];
+}
+
+function updateGamificationHUD() {
+  const count = completedModules.size;
+  const xp = count * 100;
+  const pct = Math.round((count / 4) * 100);
+
+  const hudRank = document.getElementById('hudRank');
+  const hudXp = document.getElementById('hudXp');
+  const hudFill = document.getElementById('hudProgressFill');
+  const hudTrack = document.getElementById('hudProgressTrack');
+
+  if (hudRank) hudRank.textContent = getRankLabel(count);
+  if (hudXp) hudXp.textContent = `${xp} / 400 XP`;
+  if (hudFill) hudFill.style.width = `${pct}%`;
+  if (hudTrack) hudTrack.setAttribute('aria-valuenow', String(pct));
+
+  document.querySelectorAll('.medal-chip').forEach((chip) => {
+    const id = chip.getAttribute('data-medal');
+    const unlocked = completedModules.has(id);
+    chip.classList.toggle('unlocked', unlocked);
+    chip.classList.toggle('locked', !unlocked);
+  });
+
+  document.querySelectorAll('.module-quiz').forEach((quiz) => {
+    const mod = quiz.getAttribute('data-module');
+    const correct = quiz.getAttribute('data-correct');
+    const isDone = completedModules.has(mod);
+    const badge = quiz.querySelector('.quiz-badge-done');
+    const fb = quiz.querySelector('.quiz-feedback');
+    if (badge) badge.classList.toggle('hidden', !isDone);
+    quiz.querySelectorAll('.quiz-opt').forEach((btn) => {
+      const opt = btn.getAttribute('data-opt');
+      btn.classList.toggle('correct', isDone && opt === correct);
+      if (!isDone) btn.classList.remove('wrong');
+    });
+    if (fb) {
+      if (isDone) {
+        fb.textContent = currentLang === 'en'
+          ? '🎉 +100 XP unlocked! Medal earned for this module.'
+          : '🎉 +100 XP conquistados! Medalha deste módulo desbloqueada.';
+        fb.style.color = '#34d399';
+      } else {
+        fb.textContent = '';
+      }
+    }
+  });
+}
+
+document.querySelectorAll('.module-quiz').forEach((quiz) => {
+  const mod = quiz.getAttribute('data-module');
+  const correct = quiz.getAttribute('data-correct');
+  const fb = quiz.querySelector('.quiz-feedback');
+
+  quiz.querySelectorAll('.quiz-opt').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const chosen = btn.getAttribute('data-opt');
+      if (chosen === correct) {
+        ensureAudio();
+        playDrumSound('snare', 0.65);
+        playDrumSound('crash', 0.6);
+        completedModules.add(mod);
+        saveGameState();
+        updateGamificationHUD();
+      } else {
+        ensureAudio();
+        playDrumSound('tom2', 0.45);
+        btn.classList.add('wrong');
+        if (fb) {
+          fb.textContent = currentLang === 'en'
+            ? '💡 Almost! Re-read the module tips above and try another option.'
+            : '💡 Quase! Dê uma olhada rápida na explicação acima e tente outra opção.';
+          fb.style.color = '#fda4af';
+        }
+      }
+    });
+  });
+});
+
+document.getElementById('btnResetGame')?.addEventListener('click', () => {
+  completedModules.clear();
+  saveGameState();
+  updateGamificationHUD();
+});
+
 // Inicializa idioma via ?lang=en ou localStorage
 (function initLang() {
   const params = new URLSearchParams(window.location.search);
@@ -1188,5 +1337,9 @@ if (canvas) {
     saved = localStorage.getItem('bateria_zero_lang') || 'pt';
   } catch (_) {}
   const initial = urlLang === 'en' || urlLang === 'pt' ? urlLang : saved;
-  if (initial === 'en') applyLanguage('en');
+  if (initial === 'en') {
+    applyLanguage('en');
+  } else {
+    updateGamificationHUD();
+  }
 })();
