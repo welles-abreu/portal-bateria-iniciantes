@@ -225,6 +225,39 @@ a {
   background: var(--amber-soft);
 }
 
+.topbar-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.lang-switcher {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.2rem;
+  gap: 0.2rem;
+}
+
+.lang-btn {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 8px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, color 0.15s;
+}
+
+.lang-btn.active {
+  background: var(--amber);
+  color: #0b0f19;
+}
+
 .mobile-menu-btn {
   display: none;
   background: var(--surface);
@@ -563,6 +596,228 @@ a {
 .roadmap-item p {
   font-size: 0.86rem;
   color: var(--muted);
+}
+
+/* História & Timeline */
+.history-intro-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2.25rem;
+}
+
+.history-intro-grid p + p {
+  margin-top: 0.75rem;
+  color: #cbd5e1;
+  font-size: 0.94rem;
+}
+
+.history-intro-grid p {
+  color: #cbd5e1;
+  font-size: 0.94rem;
+}
+
+.timeline-wrapper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+}
+
+.timeline-heading {
+  font-size: 1.25rem;
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.timeline-card {
+  background: rgba(11, 15, 25, 0.58);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--amber);
+  border-radius: 12px;
+  padding: 1.15rem;
+}
+
+.tl-year {
+  display: inline-block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--amber);
+  background: var(--amber-soft);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.timeline-card h4 {
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.timeline-card p {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+/* Acústica vs Eletrônica, Variações & Ilustrações */
+.sub-block-title {
+  font-size: 1.35rem;
+  margin-bottom: 1.15rem;
+}
+
+.comparison-block,
+.kits-block {
+  margin-bottom: 2.75rem;
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.comp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.comp-card.acoustic {
+  border-top: 4px solid var(--amber);
+}
+
+.comp-card.electronic {
+  border-top: 4px solid var(--blue);
+}
+
+.comp-header {
+  margin-bottom: 0.9rem;
+}
+
+.comp-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 0.45rem;
+}
+
+.comp-badge.amber { background: var(--amber-soft); color: #fbbf24; }
+.comp-badge.blue { background: var(--blue-soft); color: #60a5fa; }
+
+.kits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.kit-variant {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1.2rem;
+}
+
+.kit-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: var(--emerald-soft);
+  color: #34d399;
+  margin-bottom: 0.45rem;
+}
+
+.kit-variant h4 {
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.kit-variant p {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.illus-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.illus-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.illus-card figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.illus-card figcaption strong {
+  display: block;
+  font-size: 0.98rem;
+}
+
+.illus-card figcaption small {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.illus-wide-cap {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.illus-wide-cap > div {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.illus-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.88rem;
+  flex-shrink: 0;
+}
+
+.illus-badge.amber { background: var(--amber-soft); color: var(--amber); }
+.illus-badge.blue { background: var(--blue-soft); color: #60a5fa; }
+.illus-badge.emerald { background: var(--emerald-soft); color: #34d399; }
+.illus-badge.rose { background: var(--rose-soft); color: #fb7185; }
+
+.svg-wrap {
+  padding: 0.85rem;
+  background: #070b14;
+}
+
+.svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 /* Virtual Drum Kit */
@@ -1071,13 +1326,52 @@ a {
   }
 
   .roadmap-grid,
-  .ai-flow-grid {
+  .ai-flow-grid,
+  .kits-grid,
+  .timeline-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .illus-grid-2 {
+    grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 860px) {
-  .mobile-menu-btn {
+  .topbar-right-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.lang-switcher {
+  display: inline-flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.2rem;
+  gap: 0.2rem;
+}
+
+.lang-btn {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  border-radius: 8px;
+  padding: 0.35rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, color 0.15s;
+}
+
+.lang-btn.active {
+  background: var(--amber);
+  color: #0b0f19;
+}
+
+.mobile-menu-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1124,7 +1418,9 @@ a {
     box-shadow: none;
   }
 
-  .projects-grid {
+  .projects-grid,
+  .history-intro-grid,
+  .comparison-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -1169,7 +1465,9 @@ a {
 
   .cards-grid-3,
   .roadmap-grid,
-  .ai-flow-grid {
+  .ai-flow-grid,
+  .kits-grid,
+  .timeline-grid {
     grid-template-columns: 1fr;
   }
 
