@@ -1374,6 +1374,12 @@ const tipData = {
     metro: { t: 'Metrônomo', w: 'Funciona como um relógio musical para você não acelerar nem atrasar.', h: 'Comece em 60–70 BPM e só aumente quando tocar limpo por 1 minuto seguido.' },
     pedal: { t: 'Pedal de Bumbo', w: 'Converte o movimento do seu pé direito no golpe do batedor contra o bumbo.', h: 'Apoie a ponta do pé no meio da sapata e deixe a mola trazer o batedor de volta.' },
     sheet: { t: 'Partitura de Bateria (5 Linhas)', w: 'Mostra exatamente qual peça tocar em cada tempo sem precisar decorar tudo.', h: 'Procure os "×" para pratos no topo e as bolinhas para caixa (meio) e bumbo (base).' },
+    viewSwitcher: { t: 'Ajuste de Tela (PC / Tablet / Celular)', w: 'Adapta o layout do portal para computador, tablet ou celular.', h: 'Deixe em "Auto" no uso normal ou clique em 🖥️, 📱 ou 📲 para ajustar.' },
+    langSwitcher: { t: 'Seletor de Idioma (PT / EN)', w: 'Traduz todo o portal e também os 4 aplicativos vinculados para Inglês.', h: 'Clique em "🇺🇸 EN" para ler tudo em inglês ou "🇧🇷 PT" para voltar ao português.' },
+    heroTrail: { t: 'Trilha de Evolução (4 Passos)', w: 'Mostra a ordem ideal para sair do zero até tocar músicas completas.', h: 'Siga do Passo 1 ao Passo 4 usando o menu "Projetos no GitHub".' },
+    timeline: { t: 'Linha do Tempo da Bateria', w: 'Resume como a bateria evoluiu de 1890 até os kits eletrônicos e IA.', h: 'Leia em ordem cronológica para entender cada peça do instrumento.' },
+    infographicImg: { t: 'Infográfico Ilustrado (IA e Agentes)', w: 'Explica visualmente como o portal e os 4 aplicativos foram construídos com IA.', h: 'Passe o olho pelas 3 colunas ou clique em "Baixar Infográfico" para guardar.' },
+    videoPlayer: { t: 'Player de Vídeo Tutorial Interativo', w: 'Mostra passo a passo como usar o portal e cada um dos 4 projetos.', h: 'Clique em Play, escolha os capítulos abaixo ou clique em "Gravar e Baixar Vídeo".' },
   },
   en: {
     kick: { t: 'Bass Drum / Kick ("BOOM")', w: 'Provides the deep low-end foundation (usually on beats 1 and 3).', h: 'Press the pedal with your right foot while staying balanced on the throne.' },
@@ -1394,6 +1400,12 @@ const tipData = {
     metro: { t: 'Metronome', w: 'Acts as a musical clock so you don’t speed up or slow down.', h: 'Start at 60–70 BPM and only speed up once you play cleanly for 1 full minute.' },
     pedal: { t: 'Kick Pedal', w: 'Transfers your right foot motion into the beater hitting the bass drum.', h: 'Place the ball of your foot mid-footboard and let the spring rebound the beater.' },
     sheet: { t: '5-Line Drum Notation', w: 'Shows exactly which piece to hit on each beat.', h: 'Look for "×" on top for cymbals and solid dots for snare (mid) and kick (bottom).' },
+    viewSwitcher: { t: 'Screen Layout Switcher', w: 'Adapts the portal layout for Desktop, Tablet, or Mobile screens.', h: 'Keep on "Auto" or click 🖥️, 📱, or 📲 to switch view mode.' },
+    langSwitcher: { t: 'Language Switcher (PT / EN)', w: 'Translates the entire portal and all 4 linked apps into English.', h: 'Click "🇺🇸 EN" for English or "🇧🇷 PT" to return to Portuguese.' },
+    heroTrail: { t: '4-Step Learning Path', w: 'Shows the recommended order from total beginner to playing full songs.', h: 'Follow Step 1 through Step 4 using the "GitHub Projects" menu.' },
+    timeline: { t: 'Drum Kit History Timeline', w: 'Summarizes how drums evolved from 1890s street bands to AI trainers.', h: 'Read chronologically to see how each drum piece was invented.' },
+    infographicImg: { t: 'Illustrated Infographic (AI & Agents)', w: 'Visually explains how the portal and 4 apps were created with AI.', h: 'Explore the 3 sections or click "Download Infographic" to save it.' },
+    videoPlayer: { t: 'Interactive Video Tutorial Player', w: 'Walks you step by step through the portal and all 4 projects.', h: 'Press Play, pick any chapter below, or click "Record & Download Video".' },
   },
 };
 
