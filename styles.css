@@ -231,6 +231,7 @@ a {
   gap: 0.55rem;
 }
 
+.view-switcher,
 .lang-switcher {
   display: inline-flex;
   background: var(--surface);
@@ -240,12 +241,13 @@ a {
   gap: 0.2rem;
 }
 
+.view-btn,
 .lang-btn {
   background: transparent;
   color: var(--muted);
   border: none;
   border-radius: 8px;
-  padding: 0.35rem 0.6rem;
+  padding: 0.35rem 0.55rem;
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
@@ -253,9 +255,103 @@ a {
   transition: background 0.15s, color 0.15s;
 }
 
+.view-btn.active,
 .lang-btn.active {
   background: var(--amber);
   color: #0b0f19;
+}
+
+/* Modos explícitos de visualização (PC / Tablet / Celular) */
+body.view-tablet main,
+body.view-tablet .footer {
+  max-width: 840px;
+  margin: 0 auto;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+body.view-tablet .hero-grid,
+body.view-tablet .illus-grid-2 {
+  grid-template-columns: 1fr;
+}
+
+body.view-tablet .cards-grid-3,
+body.view-tablet .roadmap-grid,
+body.view-tablet .ai-flow-grid,
+body.view-tablet .kits-grid,
+body.view-tablet .timeline-grid,
+body.view-tablet .projects-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+body.view-mobile main,
+body.view-mobile .footer {
+  max-width: 430px;
+  margin: 0 auto;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+body.view-mobile .hero-grid,
+body.view-mobile .cards-grid-3,
+body.view-mobile .roadmap-grid,
+body.view-mobile .ai-flow-grid,
+body.view-mobile .kits-grid,
+body.view-mobile .timeline-grid,
+body.view-mobile .projects-grid,
+body.view-mobile .history-intro-grid,
+body.view-mobile .comparison-grid,
+body.view-mobile .illus-grid-2 {
+  grid-template-columns: 1fr;
+}
+
+body.view-mobile .drum-pads-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* Tooltips interativos nos elementos gráficos e ilustrativos */
+.tip-target {
+  cursor: help;
+  transition: filter 0.15s, opacity 0.15s;
+}
+
+.tip-target:hover {
+  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.55));
+}
+
+.interactive-tooltip {
+  position: fixed;
+  z-index: 9999;
+  max-width: 310px;
+  background: rgba(15, 23, 42, 0.97);
+  border: 1px solid rgba(245, 158, 11, 0.65);
+  border-radius: 12px;
+  padding: 0.8rem 0.95rem;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #e2e8f0;
+}
+
+.interactive-tooltip.hidden {
+  display: none;
+}
+
+.interactive-tooltip strong {
+  display: block;
+  color: #fcd34d;
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+
+.interactive-tooltip p + p {
+  margin-top: 0.25rem;
+}
+
+.interactive-tooltip .tip-lbl {
+  color: #60a5fa;
+  font-weight: 700;
 }
 
 .mobile-menu-btn {
@@ -1521,6 +1617,7 @@ a {
   gap: 0.55rem;
 }
 
+.view-switcher,
 .lang-switcher {
   display: inline-flex;
   background: var(--surface);
@@ -1530,12 +1627,13 @@ a {
   gap: 0.2rem;
 }
 
+.view-btn,
 .lang-btn {
   background: transparent;
   color: var(--muted);
   border: none;
   border-radius: 8px;
-  padding: 0.35rem 0.6rem;
+  padding: 0.35rem 0.55rem;
   font-size: 0.78rem;
   font-weight: 700;
   cursor: pointer;
@@ -1543,9 +1641,103 @@ a {
   transition: background 0.15s, color 0.15s;
 }
 
+.view-btn.active,
 .lang-btn.active {
   background: var(--amber);
   color: #0b0f19;
+}
+
+/* Modos explícitos de visualização (PC / Tablet / Celular) */
+body.view-tablet main,
+body.view-tablet .footer {
+  max-width: 840px;
+  margin: 0 auto;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+body.view-tablet .hero-grid,
+body.view-tablet .illus-grid-2 {
+  grid-template-columns: 1fr;
+}
+
+body.view-tablet .cards-grid-3,
+body.view-tablet .roadmap-grid,
+body.view-tablet .ai-flow-grid,
+body.view-tablet .kits-grid,
+body.view-tablet .timeline-grid,
+body.view-tablet .projects-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+body.view-mobile main,
+body.view-mobile .footer {
+  max-width: 430px;
+  margin: 0 auto;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+body.view-mobile .hero-grid,
+body.view-mobile .cards-grid-3,
+body.view-mobile .roadmap-grid,
+body.view-mobile .ai-flow-grid,
+body.view-mobile .kits-grid,
+body.view-mobile .timeline-grid,
+body.view-mobile .projects-grid,
+body.view-mobile .history-intro-grid,
+body.view-mobile .comparison-grid,
+body.view-mobile .illus-grid-2 {
+  grid-template-columns: 1fr;
+}
+
+body.view-mobile .drum-pads-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* Tooltips interativos nos elementos gráficos e ilustrativos */
+.tip-target {
+  cursor: help;
+  transition: filter 0.15s, opacity 0.15s;
+}
+
+.tip-target:hover {
+  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.55));
+}
+
+.interactive-tooltip {
+  position: fixed;
+  z-index: 9999;
+  max-width: 310px;
+  background: rgba(15, 23, 42, 0.97);
+  border: 1px solid rgba(245, 158, 11, 0.65);
+  border-radius: 12px;
+  padding: 0.8rem 0.95rem;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #e2e8f0;
+}
+
+.interactive-tooltip.hidden {
+  display: none;
+}
+
+.interactive-tooltip strong {
+  display: block;
+  color: #fcd34d;
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+
+.interactive-tooltip p + p {
+  margin-top: 0.25rem;
+}
+
+.interactive-tooltip .tip-lbl {
+  color: #60a5fa;
+  font-weight: 700;
 }
 
 .mobile-menu-btn {
