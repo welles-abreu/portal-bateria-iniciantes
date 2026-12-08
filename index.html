@@ -737,6 +737,29 @@
           <p data-i18n-html="gh.sub">Todos esses projetos já estão prontos e publicados no GitHub do autor (<strong>welles-abreu</strong>) com suporte a Português e Inglês. Veja para que serve cada um:</p>
         </div>
 
+        <!-- Painel de Gamificação dos Módulos -->
+        <div class="gamification-hud" id="gamificationHud" aria-live="polite">
+          <div class="hud-top">
+            <div>
+              <span class="hud-kicker" data-i18n="gm.kicker">🎮 Seu Progresso nos Módulos</span>
+              <h3 class="hud-rank" id="hudRank">Nível: Iniciante Curioso</h3>
+            </div>
+            <div class="hud-stats">
+              <span class="hud-xp-pill" id="hudXp">0 / 400 XP</span>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnResetGame" data-i18n="gm.reset">↺ Zerar Pontos</button>
+            </div>
+          </div>
+          <div class="hud-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hudProgressTrack">
+            <div class="hud-progress-fill" id="hudProgressFill" style="width: 0%"></div>
+          </div>
+          <div class="hud-medals" id="hudMedals">
+            <span class="medal-chip locked" data-medal="m1" data-i18n="gm.med1">🥉 Mãos Soltas</span>
+            <span class="medal-chip locked" data-medal="m2" data-i18n="gm.med2">🥈 Mestre das Transições</span>
+            <span class="medal-chip locked" data-medal="m3" data-i18n="gm.med3">🥇 Roqueiro Firme</span>
+            <span class="medal-chip locked" data-medal="m4" data-i18n="gm.med4">🏆 Lenda do Palco</span>
+          </div>
+        </div>
+
         <div class="projects-grid">
           <!-- Projeto 1: DrumPad Academy -->
           <article class="project-card" id="proj-drumpad">
@@ -756,6 +779,20 @@
             <div class="project-actions">
               <a href="https://welles-abreu.github.io/BateriaRudimentos/" data-app-url="https://welles-abreu.github.io/BateriaRudimentos/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="gh.openApp">Abrir App Online ↗</a>
               <a href="https://github.com/welles-abreu/BateriaRudimentos" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" data-i18n="gh.viewCode">Código no GitHub</a>
+            </div>
+            <!-- Gamificação Módulo 1 -->
+            <div class="module-quiz" data-module="m1" data-correct="b">
+              <div class="quiz-header">
+                <span class="quiz-tag" data-i18n="gm.challenge">🎯 Desafio do Módulo (+100 XP)</span>
+                <span class="quiz-badge-done hidden" data-i18n="gm.done">✔ Concluído</span>
+              </div>
+              <p class="quiz-question" data-i18n="gm.q1">Para ganhar controle nas mãos sem tensão no DrumPad Academy, como você deve começar os rudimentos?</p>
+              <div class="quiz-options">
+                <button type="button" class="quiz-opt" data-opt="a" data-i18n="gm.q1a">A) Na velocidade máxima logo no início</button>
+                <button type="button" class="quiz-opt" data-opt="b" data-i18n="gm.q1b">B) Devagar no BPM baixo, alternando Direita e Esquerda (R-L)</button>
+                <button type="button" class="quiz-opt" data-opt="c" data-i18n="gm.q1c">C) Apertando a baqueta com força total</button>
+              </div>
+              <p class="quiz-feedback" aria-live="polite"></p>
             </div>
           </article>
 
@@ -778,6 +815,20 @@
               <a href="https://welles-abreu.github.io/BateriaViradas/" data-app-url="https://welles-abreu.github.io/BateriaViradas/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="gh.openApp">Abrir App Online ↗</a>
               <a href="https://github.com/welles-abreu/BateriaViradas" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" data-i18n="gh.viewCode">Código no GitHub</a>
             </div>
+            <!-- Gamificação Módulo 2 -->
+            <div class="module-quiz" data-module="m2" data-correct="a">
+              <div class="quiz-header">
+                <span class="quiz-tag" data-i18n="gm.challenge">🎯 Desafio do Módulo (+100 XP)</span>
+                <span class="quiz-badge-done hidden" data-i18n="gm.done">✔ Concluído</span>
+              </div>
+              <p class="quiz-question" data-i18n="gm.q2">No Treinador de Viradas, para que serve o modo "Contexto Musical"?</p>
+              <div class="quiz-options">
+                <button type="button" class="quiz-opt" data-opt="a" data-i18n="gm.q2a">A) Tocar 3 compassos de ritmo + a virada + prato sem perder o tempo</button>
+                <button type="button" class="quiz-opt" data-opt="b" data-i18n="gm.q2b">B) Desligar o som da bateria para estudar mudo</button>
+                <button type="button" class="quiz-opt" data-opt="c" data-i18n="gm.q2c">C) Tocar apenas o bumbo sem usar as mãos</button>
+              </div>
+              <p class="quiz-feedback" aria-live="polite"></p>
+            </div>
           </article>
 
           <!-- Projeto 3: Treinador de Bateria Rock -->
@@ -799,6 +850,20 @@
               <a href="https://welles-abreu.github.io/BateriaRock/" data-app-url="https://welles-abreu.github.io/BateriaRock/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="gh.openApp">Abrir App Online ↗</a>
               <a href="https://github.com/welles-abreu/BateriaRock" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" data-i18n="gh.viewCode">Código no GitHub</a>
             </div>
+            <!-- Gamificação Módulo 3 -->
+            <div class="module-quiz" data-module="m3" data-correct="b">
+              <div class="quiz-header">
+                <span class="quiz-tag" data-i18n="gm.challenge">🎯 Desafio do Módulo (+100 XP)</span>
+                <span class="quiz-badge-done hidden" data-i18n="gm.done">✔ Concluído</span>
+              </div>
+              <p class="quiz-question" data-i18n="gm.q3">Qual recurso do Treinador de Bateria Rock ajuda você a repetir só a parte difícil de uma música?</p>
+              <div class="quiz-options">
+                <button type="button" class="quiz-opt" data-opt="a" data-i18n="gm.q3a">A) Apagar todas as estrelas</button>
+                <button type="button" class="quiz-opt" data-opt="b" data-i18n="gm.q3b">B) A função Loop A-B</button>
+                <button type="button" class="quiz-opt" data-opt="c" data-i18n="gm.q3c">C) Pular direto para o Nível 3 sem treinar</button>
+              </div>
+              <p class="quiz-feedback" aria-live="polite"></p>
+            </div>
           </article>
 
           <!-- Projeto 4: Faith No More - Epic -->
@@ -819,6 +884,20 @@
             <div class="project-actions">
               <a href="https://welles-abreu.github.io/epic-drum-trainer/" data-app-url="https://welles-abreu.github.io/epic-drum-trainer/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="gh.openApp">Abrir App Online ↗</a>
               <a href="https://github.com/welles-abreu/epic-drum-trainer" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" data-i18n="gh.viewCode">Código no GitHub</a>
+            </div>
+            <!-- Gamificação Módulo 4 -->
+            <div class="module-quiz" data-module="m4" data-correct="b">
+              <div class="quiz-header">
+                <span class="quiz-tag" data-i18n="gm.challenge">🎯 Desafio do Módulo (+100 XP)</span>
+                <span class="quiz-badge-done hidden" data-i18n="gm.done">✔ Concluído</span>
+              </div>
+              <p class="quiz-question" data-i18n="gm.q4">Se você é iniciante e quer tocar "Epic" (Faith No More) até o final sem se perder, como começar?</p>
+              <div class="quiz-options">
+                <button type="button" class="quiz-opt" data-opt="a" data-i18n="gm.q4a">A) No Modo Original direto em 150 BPM</button>
+                <button type="button" class="quiz-opt" data-opt="b" data-i18n="gm.q4b">B) No Modo Simplificado, compasso por compasso, usando Auto +2 BPM</button>
+                <button type="button" class="quiz-opt" data-opt="c" data-i18n="gm.q4c">C) Sem contar os tempos do compasso</button>
+              </div>
+              <p class="quiz-feedback" aria-live="polite"></p>
             </div>
           </article>
         </div>
