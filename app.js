@@ -1328,6 +1328,114 @@ document.getElementById('btnResetGame')?.addEventListener('click', () => {
   updateGamificationHUD();
 });
 
+// ==========================================
+// 7. Ajuste de Tela (Auto / PC / Tablet / Celular)
+//    & Tooltips Interativos (Para que serve + Como usar)
+// ==========================================
+const viewBtns = document.querySelectorAll('.view-btn');
+
+function setViewMode(mode) {
+  document.body.classList.remove('view-desktop', 'view-tablet', 'view-mobile');
+  if (mode === 'desktop' || mode === 'tablet' || mode === 'mobile') {
+    document.body.classList.add(`view-${mode}`);
+  }
+  viewBtns.forEach((b) => b.classList.toggle('active', b.dataset.view === mode));
+  try {
+    localStorage.setItem('bateria_zero_view', mode);
+  } catch (_) {}
+}
+
+viewBtns.forEach((btn) => {
+  btn.addEventListener('click', () => setViewMode(btn.dataset.view));
+});
+
+try {
+  const savedView = localStorage.getItem('bateria_zero_view');
+  if (savedView) setViewMode(savedView);
+} catch (_) {}
+
+const tipData = {
+  pt: {
+    kick: { t: 'Bumbo ("TUM")', w: 'Dá o peso e a base grave da música (geralmente nos tempos 1 e 3).', h: 'Pise no pedal com o pé direito sem levantar o corpo do banco.' },
+    snare: { t: 'Caixa ("TÁ")', w: 'Marca o contratempo forte do rock e pop (tempos 2 e 4).', h: 'Toque no centro da pele com a mão esquerda, deixando a baqueta quicar.' },
+    hihat: { t: 'Chimbal ("TSI")', w: 'Mantém a pulsação constante (1-2-3-4) guiando a banda.', h: 'Pise leve no pedal esquerdo para mantê-lo fechado e bata com a mão direita.' },
+    tom1: { t: 'Tom 1 (Agudo)', w: 'Usado no início das viradas para criar movimento melódico.', h: 'Toque alternando Direita e Esquerda (R-L) antes de descer para o Tom 2.' },
+    tom2: { t: 'Tom 2 (Médio)', w: 'Faz a ponte intermediária nas viradas entre a caixa e o surdo.', h: 'Passe por ele no meio da virada mantendo o pulso firme.' },
+    floor: { t: 'Surdo (Grave)', w: 'Dá o som mais encorpado no final das viradas ou em levadas pesadas.', h: 'Bata no centro da pele antes de atacar o prato Crash no tempo 1.' },
+    crash: { t: 'Prato de Ataque (Crash)', w: 'Marca o início de um refrão ou o final explosivo de uma virada.', h: 'Bata na borda em movimento lateral (como varrendo) junto com o bumbo.' },
+    ride: { t: 'Prato de Condução (Ride)', w: 'Substitui o chimbal em refrões mais abertos e no jazz.', h: 'Toque com a ponta da baqueta no meio do prato (ou na cúpula para som agudo).' },
+    throne: { t: 'Banco (Throne)', w: 'Sustenta sua coluna e garante equilíbrio para mover os dois pés.', h: 'Regule a altura para que seus joelhos fiquem em 90° a 100° (nunca muito baixo).' },
+    posture: { t: 'Postura & Como Sentar', w: 'Evita dores nas costas e cansaço nos braços e pernas.', h: 'Sente na metade da frente do banco, coluna ereta, ombros soltos e caixa na altura da cintura.' },
+    fulcrum: { t: 'Pegada & Fulcro', w: 'Permite velocidade e controle sem apertar a baqueta.', h: 'Faça uma pinça leve entre polegar e indicador a 1/3 da base; os outros dedos só apoiam.' },
+    stroke: { t: 'Fluxo do Golpe (Rebote)', w: 'Transforma o quique da pele em energia gratuita para o próximo toque.', h: 'Gire o pulso (não o ombro), toque o centro e deixe a baqueta voltar sozinha.' },
+    sticks: { t: 'Baquetas (5A / 7A)', w: 'São a extensão das suas mãos para tocar tambores e pratos.', h: 'Comece com tamanho 5A (meio-termo ideal) e segure pelo ponto de equilíbrio.' },
+    pad: { t: 'Pad de Estudo', w: 'Permite treinar rudimentos e velocidade em silêncio em qualquer lugar.', h: 'Coloque sobre uma mesa ou estante e pratique 10 min/dia com metrônomo.' },
+    ear: { t: 'Protetor Auricular', w: 'Protege sua audição contra o volume alto da bateria acústica.', h: 'Use sempre que for tocar em bateria acústica real, mesmo em treinos curtos.' },
+    metro: { t: 'Metrônomo', w: 'Funciona como um relógio musical para você não acelerar nem atrasar.', h: 'Comece em 60–70 BPM e só aumente quando tocar limpo por 1 minuto seguido.' },
+    pedal: { t: 'Pedal de Bumbo', w: 'Converte o movimento do seu pé direito no golpe do batedor contra o bumbo.', h: 'Apoie a ponta do pé no meio da sapata e deixe a mola trazer o batedor de volta.' },
+    sheet: { t: 'Partitura de Bateria (5 Linhas)', w: 'Mostra exatamente qual peça tocar em cada tempo sem precisar decorar tudo.', h: 'Procure os "×" para pratos no topo e as bolinhas para caixa (meio) e bumbo (base).' },
+  },
+  en: {
+    kick: { t: 'Bass Drum / Kick ("BOOM")', w: 'Provides the deep low-end foundation (usually on beats 1 and 3).', h: 'Press the pedal with your right foot while staying balanced on the throne.' },
+    snare: { t: 'Snare Drum ("CRACK")', w: 'Drives the crisp backbeat in rock and pop (beats 2 and 4).', h: 'Hit the center of the head with your left hand and let the stick rebound.' },
+    hihat: { t: 'Hi-Hat ("TSI")', w: 'Keeps the steady pulse (1-2-3-4) guiding the whole band.', h: 'Hold the left pedal down gently to keep it closed and tap with your right hand.' },
+    tom1: { t: 'Tom 1 (High)', w: 'Starts drum fills with a bright, melodic descending sound.', h: 'Alternate Right and Left hands (R-L) before moving to Tom 2.' },
+    tom2: { t: 'Tom 2 (Mid)', w: 'Bridges the snare and floor tom during drum fills.', h: 'Roll through it in the middle of a fill while keeping steady timing.' },
+    floor: { t: 'Floor Tom (Low)', w: 'Adds deep power at the end of fills or in heavy grooves.', h: 'Strike the center right before hitting the Crash cymbal on beat 1.' },
+    crash: { t: 'Crash Cymbal', w: 'Marks the start of a chorus or the explosive end of a fill.', h: 'Glance across the edge in a sweeping motion together with the kick drum.' },
+    ride: { t: 'Ride Cymbal', w: 'Replaces the hi-hat in open choruses and jazz grooves.', h: 'Tap the middle bow with the stick tip (or the bell for a bright ping).' },
+    throne: { t: 'Drum Throne', w: 'Supports your spine and keeps your balance free for both feet.', h: 'Adjust height so your knees sit at a 90°–100° angle (never too low).' },
+    posture: { t: 'Posture & Sitting', w: 'Prevents back pain and fatigue in your arms and legs.', h: 'Sit on the front half of the throne, straight back, relaxed shoulders, snare at waist.' },
+    fulcrum: { t: 'Stick Grip & Fulcrum', w: 'Gives speed and control without squeezing the stick.', h: 'Pinch lightly between thumb and index at 1/3 from the butt; other fingers just cradle.' },
+    stroke: { t: 'Stroke Flow (Rebound)', w: 'Uses the natural bounce of the drumhead to save energy.', h: 'Turn from the wrist (not shoulder), strike the center, and let the stick bounce back.' },
+    sticks: { t: 'Drumsticks (5A / 7A)', w: 'Your main tool to strike drums and cymbals cleanly.', h: 'Start with 5A (best all-around size) and hold at the 1/3 balance point.' },
+    pad: { t: 'Practice Pad', w: 'Lets you train rudiments and hand speed silently anywhere.', h: 'Place on a desk or stand and practice 10 min/day with a metronome.' },
+    ear: { t: 'Ear Protection', w: 'Protects your hearing from loud acoustic drum volume.', h: 'Always wear earplugs or earmuffs on an acoustic kit, even for short sessions.' },
+    metro: { t: 'Metronome', w: 'Acts as a musical clock so you don’t speed up or slow down.', h: 'Start at 60–70 BPM and only speed up once you play cleanly for 1 full minute.' },
+    pedal: { t: 'Kick Pedal', w: 'Transfers your right foot motion into the beater hitting the bass drum.', h: 'Place the ball of your foot mid-footboard and let the spring rebound the beater.' },
+    sheet: { t: '5-Line Drum Notation', w: 'Shows exactly which piece to hit on each beat.', h: 'Look for "×" on top for cymbals and solid dots for snare (mid) and kick (bottom).' },
+  },
+};
+
+const tooltipBox = document.getElementById('interactiveTooltip');
+const tipTitleEl = document.getElementById('tipTitle');
+const tipWhatLbl = document.getElementById('tipWhatLbl');
+const tipWhatEl = document.getElementById('tipWhat');
+const tipHowLbl = document.getElementById('tipHowLbl');
+const tipHowEl = document.getElementById('tipHow');
+
+function showTooltip(key, clientX, clientY) {
+  const entry = tipData[currentLang]?.[key];
+  if (!entry || !tooltipBox) return;
+  tipTitleEl.textContent = entry.t;
+  tipWhatLbl.textContent = currentLang === 'en' ? 'What it’s for:' : 'Para que serve:';
+  tipWhatEl.textContent = entry.w;
+  tipHowLbl.textContent = currentLang === 'en' ? 'How to use:' : 'Como usar:';
+  tipHowEl.textContent = entry.h;
+  tooltipBox.classList.remove('hidden');
+
+  const pad = 14;
+  const rect = tooltipBox.getBoundingClientRect();
+  let x = clientX + pad;
+  let y = clientY + pad;
+  if (x + rect.width > window.innerWidth - 10) x = Math.max(10, clientX - rect.width - pad);
+  if (y + rect.height > window.innerHeight - 10) y = Math.max(10, clientY - rect.height - pad);
+  tooltipBox.style.left = `${x}px`;
+  tooltipBox.style.top = `${y}px`;
+}
+
+function hideTooltip() {
+  if (tooltipBox) tooltipBox.classList.add('hidden');
+}
+
+document.querySelectorAll('.tip-target, .drum-pad[data-sound]').forEach((el) => {
+  const key = el.getAttribute('data-tip') || el.getAttribute('data-sound');
+  if (!key) return;
+  el.addEventListener('mouseenter', (e) => showTooltip(key, e.clientX, e.clientY));
+  el.addEventListener('mousemove', (e) => showTooltip(key, e.clientX, e.clientY));
+  el.addEventListener('mouseleave', hideTooltip);
+});
+
 // Inicializa idioma via ?lang=en ou localStorage
 (function initLang() {
   const params = new URLSearchParams(window.location.search);
