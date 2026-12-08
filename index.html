@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bateria Zero — Portal de Aprendizagem para Iniciantes</title>
-  <meta name="description" content="Portal simples e gratuito para iniciantes em bateria, com bateria virtual, guia passo a passo, 4 projetos do GitHub integrados, infográfico e vídeo tutorial." />
+  <meta name="description" content="Portal completo e gratuito para iniciantes em bateria: história, timeline, acústica vs eletrônica, ilustrações de postura, pegada e partitura, bateria virtual, 4 projetos do GitHub e vídeo tutorial." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -18,59 +18,69 @@
         <span class="brand-icon" aria-hidden="true">🥁</span>
         <span class="brand-text">
           <strong>Bateria Zero</strong>
-          <small>Portal para Iniciantes</small>
+          <small data-i18n="brand.sub">Portal para Iniciantes</small>
         </span>
       </a>
 
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu" aria-expanded="false">
-        ☰
-      </button>
+      <div class="topbar-right-controls">
+        <!-- Seletor de Idioma PT / EN -->
+        <div class="lang-switcher" role="group" aria-label="Selecionar idioma / Select language">
+          <button type="button" class="lang-btn active" id="btnLangPt" data-lang="pt" title="Português">🇧🇷 PT</button>
+          <button type="button" class="lang-btn" id="btnLangEn" data-lang="en" title="English">🇺🇸 EN</button>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
 
       <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
-        <a href="#iniciantes" class="nav-link">Primeiros Passos</a>
-        <a href="#bateria-virtual" class="nav-link">Bateria Virtual</a>
+        <a href="#iniciantes" class="nav-link" data-i18n="nav.start">Primeiros Passos</a>
+        <a href="#historia" class="nav-link" data-i18n="nav.history">História &amp; Timeline</a>
+        <a href="#guia-ilustrado" class="nav-link" data-i18n="nav.illustrations">Ilustrações &amp; Partitura</a>
+        <a href="#bateria-virtual" class="nav-link" data-i18n="nav.virtual">Bateria Virtual</a>
 
         <!-- Menu Específico dos Projetos no GitHub -->
         <div class="nav-dropdown" id="githubDropdown">
           <button class="nav-link nav-dropdown-toggle" id="githubDropdownBtn" aria-expanded="false" aria-haspopup="true">
-            Projetos no GitHub <span class="caret">▾</span>
+            <span data-i18n="nav.github">Projetos no GitHub</span> <span class="caret">▾</span>
           </button>
           <div class="dropdown-menu" role="menu">
-            <a href="https://welles-abreu.github.io/BateriaRudimentos/" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+            <a href="https://welles-abreu.github.io/BateriaRudimentos/" data-app-url="https://welles-abreu.github.io/BateriaRudimentos/" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
               <span class="item-badge amber">1</span>
               <div>
                 <strong>DrumPad Academy ↗</strong>
-                <small>100 rudimentos e coordenação das mãos</small>
+                <small data-i18n="menu.p1">100 rudimentos e coordenação das mãos</small>
               </div>
             </a>
-            <a href="https://welles-abreu.github.io/BateriaViradas/" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+            <a href="https://welles-abreu.github.io/BateriaViradas/" data-app-url="https://welles-abreu.github.io/BateriaViradas/" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
               <span class="item-badge blue">2</span>
               <div>
-                <strong>Treinador de Bateria: Viradas ↗</strong>
-                <small>100 viradas no tempo certo</small>
+                <strong data-i18n="menu.p2t">Treinador de Bateria: Viradas ↗</strong>
+                <small data-i18n="menu.p2">100 viradas no tempo certo</small>
               </div>
             </a>
-            <a href="https://welles-abreu.github.io/BateriaRock/" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+            <a href="https://welles-abreu.github.io/BateriaRock/" data-app-url="https://welles-abreu.github.io/BateriaRock/" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
               <span class="item-badge emerald">3</span>
               <div>
-                <strong>Treinador de Bateria Rock ↗</strong>
-                <small>100 músicas e ritmos clássicos</small>
+                <strong data-i18n="menu.p3t">Treinador de Bateria Rock ↗</strong>
+                <small data-i18n="menu.p3">100 músicas e ritmos clássicos</small>
               </div>
             </a>
-            <a href="https://welles-abreu.github.io/epic-drum-trainer/" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
+            <a href="https://welles-abreu.github.io/epic-drum-trainer/" data-app-url="https://welles-abreu.github.io/epic-drum-trainer/" target="_blank" rel="noopener noreferrer" class="dropdown-item" role="menuitem">
               <span class="item-badge rose">4</span>
               <div>
                 <strong>Faith No More — Epic ↗</strong>
-                <small>Estúdio passo a passo da música completa</small>
+                <small data-i18n="menu.p4">Estúdio passo a passo da música completa</small>
               </div>
             </a>
             <div class="dropdown-divider"></div>
-            <a href="#projetos-github" class="dropdown-footer-link">Ver explicação completa dos 4 projetos →</a>
+            <a href="#projetos-github" class="dropdown-footer-link" data-i18n="menu.all">Ver explicação completa dos 4 projetos →</a>
           </div>
         </div>
 
-        <a href="#infografico" class="nav-link">Infográfico &amp; IA</a>
-        <a href="#video-tutorial" class="nav-link nav-cta">▶ Vídeo Tutorial</a>
+        <a href="#infografico" class="nav-link" data-i18n="nav.infographic">Infográfico &amp; IA</a>
+        <a href="#video-tutorial" class="nav-link nav-cta" data-i18n="nav.video">▶ Vídeo Tutorial</a>
       </nav>
     </div>
   </header>
@@ -80,28 +90,28 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="pill-tag">100% Gratuito • Linguagem Simples • Sem Precisar de Bateria em Casa</span>
-          <h1>Aprenda Bateria do Zero, no Seu Ritmo e Sem Complicação</h1>
-          <p class="hero-lead">
-            Nunca pegou em uma baqueta? Não tem problema! Aqui você entende como a bateria funciona em poucos minutos,
-            testa os sons direto na tela e evolui usando <strong>4 aplicativos gratuitos</strong> hospedados no GitHub.
+          <span class="pill-tag" data-i18n="hero.pill">100% Gratuito • Linguagem Simples • Bilíngue (PT / EN) • Sem Precisar de Bateria em Casa</span>
+          <h1 data-i18n="hero.title">Aprenda Bateria do Zero, no Seu Ritmo e Sem Complicação</h1>
+          <p class="hero-lead" data-i18n-html="hero.lead">
+            Nunca pegou em uma baqueta? Não tem problema! Aqui você entende a história do instrumento, vê ilustrações passo a passo de postura e partitura, testa os sons direto na tela e evolui usando <strong>4 aplicativos gratuitos</strong> hospedados no GitHub.
           </p>
           <div class="hero-actions">
-            <a href="#iniciantes" class="btn btn-primary">Começar pelos Primeiros Passos</a>
-            <a href="#video-tutorial" class="btn btn-secondary">▶ Assistir Vídeo Tutorial</a>
+            <a href="#iniciantes" class="btn btn-primary" data-i18n="hero.cta1">Começar pelos Primeiros Passos</a>
+            <a href="#guia-ilustrado" class="btn btn-secondary" data-i18n="hero.cta2">🎨 Ver Ilustrações &amp; Partitura</a>
+            <a href="#video-tutorial" class="btn btn-ghost" data-i18n="hero.cta3">▶ Assistir Vídeo Tutorial</a>
           </div>
           <div class="hero-stats">
             <div class="stat-box">
               <strong>4 Apps</strong>
-              <span>Integrados no GitHub</span>
+              <span data-i18n="hero.stat1">Integrados no GitHub</span>
             </div>
             <div class="stat-box">
               <strong>300+</strong>
-              <span>Exercícios, Viradas e Músicas</span>
+              <span data-i18n="hero.stat2">Exercícios, Viradas e Músicas</span>
             </div>
             <div class="stat-box">
-              <strong>IA + Agentes</strong>
-              <span>Criado para ensinar fácil</span>
+              <strong>PT / EN</strong>
+              <span data-i18n="hero.stat3">Portal e Apps Traduzidos</span>
             </div>
           </div>
         </div>
@@ -109,35 +119,35 @@
         <div class="hero-card">
           <div class="hero-card-header">
             <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-            <span class="hero-card-title">Sua Trilha de Evolução</span>
+            <span class="hero-card-title" data-i18n="trail.title">Sua Trilha de Evolução</span>
           </div>
           <ol class="trail-list">
             <li>
-              <span class="trail-step">Passo 1</span>
+              <span class="trail-step" data-i18n="trail.s1">Passo 1</span>
               <div>
-                <strong>Entenda o básico aqui no Portal</strong>
-                <p>Conheça as peças, aprenda a contar "1, 2, 3, 4" e toque na bateria virtual.</p>
+                <strong data-i18n="trail.t1">Entenda o básico e a postura aqui no Portal</strong>
+                <p data-i18n="trail.d1">Conheça as peças, aprenda a contar "1, 2, 3, 4", veja as ilustrações e toque na bateria virtual.</p>
               </div>
             </li>
             <li>
-              <span class="trail-step">Passo 2</span>
+              <span class="trail-step" data-i18n="trail.s2">Passo 2</span>
               <div>
-                <strong>Solte as mãos no DrumPad Academy</strong>
-                <p>Treine direita e esquerda alternadas sem pressa.</p>
+                <strong data-i18n="trail.t2">Solte as mãos no DrumPad Academy</strong>
+                <p data-i18n="trail.d2">Treine direita e esquerda alternadas sem pressa.</p>
               </div>
             </li>
             <li>
-              <span class="trail-step">Passo 3</span>
+              <span class="trail-step" data-i18n="trail.s3">Passo 3</span>
               <div>
-                <strong>Aprenda Viradas e Ritmos de Rock</strong>
-                <p>Use o Treinador de Viradas e o Treinador de Bateria Rock.</p>
+                <strong data-i18n="trail.t3">Aprenda Viradas e Ritmos de Rock</strong>
+                <p data-i18n="trail.d3">Use o Treinador de Viradas e o Treinador de Bateria Rock.</p>
               </div>
             </li>
             <li>
-              <span class="trail-step">Passo 4</span>
+              <span class="trail-step" data-i18n="trail.s4">Passo 4</span>
               <div>
-                <strong>Toque uma música inteira: Epic!</strong>
-                <p>Desafie-se com o estúdio da música Epic (Faith No More).</p>
+                <strong data-i18n="trail.t4">Toque uma música inteira: Epic!</strong>
+                <p data-i18n="trail.d4">Desafie-se com o estúdio da música Epic (Faith No More).</p>
               </div>
             </li>
           </ol>
@@ -149,74 +159,498 @@
     <section id="iniciantes" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Para Quem Está Começando Hoje</span>
-          <h2>Primeiros Passos na Bateria (Sem Mistério)</h2>
-          <p>Esqueça palavras difíceis. Tudo o que você precisa para começar está explicado abaixo de um jeito simples.</p>
+          <span class="section-kicker" data-i18n="s1.kicker">Para Quem Está Começando Hoje</span>
+          <h2 data-i18n="s1.title">Primeiros Passos na Bateria (Sem Mistério)</h2>
+          <p data-i18n="s1.sub">Esqueça palavras difíceis. Tudo o que você precisa para começar está explicado abaixo de um jeito simples.</p>
         </div>
 
         <div class="cards-grid-3">
           <article class="info-card">
             <div class="card-icon">🥁</div>
-            <h3>1. Conheça as Peças Principais</h3>
-            <p>A bateria parece grande, mas 90% das músicas usam apenas <strong>3 peças</strong>:</p>
+            <h3 data-i18n="s1.c1.title">1. Conheça as Peças Principais</h3>
+            <p data-i18n-html="s1.c1.p">A bateria parece grande, mas 90% das músicas usam apenas <strong>3 peças</strong>:</p>
             <ul class="simple-list">
-              <li><strong>Bumbo:</strong> O tambor grande no chão. Você toca com o <em>pé direito</em>. Faz o som grave ("TUM").</li>
-              <li><strong>Caixa:</strong> O tambor no meio das pernas. Você toca com a <em>mão esquerda</em>. Faz o som seco ("TÁ").</li>
-              <li><strong>Chimbal:</strong> Os dois pratos fechados do lado esquerdo. Você toca com a <em>mão direita</em> ("TSI-TSI").</li>
-              <li><strong>Tons, Surdo e Prato de Ataque:</strong> Usados para fazer <em>viradas</em> e finalizar frases.</li>
+              <li data-i18n-html="s1.c1.l1"><strong>Bumbo:</strong> O tambor grande no chão. Você toca com o <em>pé direito</em>. Faz o som grave ("TUM").</li>
+              <li data-i18n-html="s1.c1.l2"><strong>Caixa:</strong> O tambor no meio das pernas. Você toca com a <em>mão esquerda</em>. Faz o som seco ("TÁ").</li>
+              <li data-i18n-html="s1.c1.l3"><strong>Chimbal:</strong> Os dois pratos fechados do lado esquerdo. Você toca com a <em>mão direita</em> ("TSI-TSI").</li>
+              <li data-i18n-html="s1.c1.l4"><strong>Tons, Surdo e Prato de Ataque:</strong> Usados para fazer <em>viradas</em> e finalizar frases.</li>
             </ul>
           </article>
 
           <article class="info-card">
             <div class="card-icon">🥢</div>
-            <h3>2. Como Segurar as Baquetas</h3>
-            <p>Não precisa fazer força! A baqueta deve quicar livremente, como uma bola de basquete:</p>
+            <h3 data-i18n="s1.c2.title">2. Como Segurar as Baquetas</h3>
+            <p data-i18n="s1.c2.p">Não precisa fazer força! A baqueta deve quicar livremente, como uma bola de basquete:</p>
             <ul class="simple-list">
-              <li><strong>Ponto de equilíbrio:</strong> Segure a baqueta um pouco abaixo do meio dela.</li>
-              <li><strong>Pinça leve:</strong> Apoie entre o <em>polegar</em> e a primeira dobra do <em>dedo indicador</em>.</li>
-              <li><strong>Outros dedos:</strong> Apenas abraçam a baqueta sem apertar.</li>
-              <li><strong>Postura:</strong> Sente com as costas retas, ombros relaxados e joelhos em ângulo de 90°.</li>
+              <li data-i18n-html="s1.c2.l1"><strong>Ponto de equilíbrio:</strong> Segure a baqueta um pouco abaixo do meio dela.</li>
+              <li data-i18n-html="s1.c2.l2"><strong>Pinça leve:</strong> Apoie entre o <em>polegar</em> e a primeira dobra do <em>dedo indicador</em>.</li>
+              <li data-i18n-html="s1.c2.l3"><strong>Outros dedos:</strong> Apenas abraçam a baqueta sem apertar.</li>
+              <li data-i18n-html="s1.c2.l4"><strong>Postura:</strong> Sente com as costas retas, ombros relaxados e joelhos em ângulo de 90°.</li>
             </ul>
           </article>
 
           <article class="info-card">
             <div class="card-icon">⏱️</div>
-            <h3>3. O Segredo do Ritmo: Contar até 4</h3>
-            <p>Quase todo rock e pop funciona contando em voz alta: <strong>1 — 2 — 3 — 4</strong> sem parar.</p>
+            <h3 data-i18n="s1.c3.title">3. O Segredo do Ritmo: Contar até 4</h3>
+            <p data-i18n-html="s1.c3.p">Quase todo rock e pop funciona contando em voz alta: <strong>1 — 2 — 3 — 4</strong> sem parar.</p>
             <ul class="simple-list">
-              <li><strong>No 1 e no 3:</strong> Pise no <em>Bumbo</em> ("TUM").</li>
-              <li><strong>No 2 e no 4:</strong> Bata na <em>Caixa</em> ("TÁ").</li>
-              <li><strong>No 1, 2, 3 e 4:</strong> Bata no <em>Chimbal</em> ("TSI").</li>
-              <li><strong>O que é BPM?</strong> Significa "batidas por minuto". BPM baixo (60) é bem devagar; BPM alto (120) é rápido. Sempre comece devagar!</li>
+              <li data-i18n-html="s1.c3.l1"><strong>No 1 e no 3:</strong> Pise no <em>Bumbo</em> ("TUM").</li>
+              <li data-i18n-html="s1.c3.l2"><strong>No 2 e no 4:</strong> Bata na <em>Caixa</em> ("TÁ").</li>
+              <li data-i18n-html="s1.c3.l3"><strong>No 1, 2, 3 e 4:</strong> Bata no <em>Chimbal</em> ("TSI").</li>
+              <li data-i18n-html="s1.c3.l4"><strong>O que é BPM?</strong> Significa "batidas por minuto". BPM baixo (60) é bem devagar; BPM alto (120) é rápido. Sempre comece devagar!</li>
             </ul>
           </article>
         </div>
 
         <!-- Plano de 4 Semanas -->
         <div class="roadmap-box">
-          <h3>📅 Roteiro Simples de 4 Semanas (15 minutos por dia)</h3>
+          <h3 data-i18n="road.title">📅 Roteiro Simples de 4 Semanas (15 minutos por dia)</h3>
           <div class="roadmap-grid">
             <div class="roadmap-item">
-              <span class="week-badge">Semana 1</span>
-              <h4>Mãos Soltas</h4>
-              <p>Treine alternar mão direita e esquerda na almofada ou na Bateria Virtual. Abra o <strong>DrumPad Academy</strong> nos exercícios 1 a 5.</p>
+              <span class="week-badge" data-i18n="road.w1b">Semana 1</span>
+              <h4 data-i18n="road.w1t">Mãos Soltas</h4>
+              <p data-i18n-html="road.w1d">Treine alternar mão direita e esquerda na almofada ou na Bateria Virtual. Abra o <strong>DrumPad Academy</strong> nos exercícios 1 a 5.</p>
             </div>
             <div class="roadmap-item">
-              <span class="week-badge">Semana 2</span>
-              <h4>Sua Primeira Levada</h4>
-              <p>Junte pé (1 e 3) + caixa (2 e 4) + chimbal (1-2-3-4) em 65 BPM. Comece a testar viradas curtas no <strong>Treinador de Viradas</strong>.</p>
+              <span class="week-badge" data-i18n="road.w2b">Semana 2</span>
+              <h4 data-i18n="road.w2t">Sua Primeira Levada</h4>
+              <p data-i18n-html="road.w2d">Junte pé (1 e 3) + caixa (2 e 4) + chimbal (1-2-3-4) em 65 BPM. Comece a testar viradas curtas no <strong>Treinador de Viradas</strong>.</p>
             </div>
             <div class="roadmap-item">
-              <span class="week-badge">Semana 3</span>
-              <h4>Ritmos de Rock</h4>
-              <p>Entre no <strong>Treinador de Bateria Rock</strong>, escolha músicas fáceis (Nível 1) e use o botão Loop para repetir trechos.</p>
+              <span class="week-badge" data-i18n="road.w3b">Semana 3</span>
+              <h4 data-i18n="road.w3t">Ritmos de Rock</h4>
+              <p data-i18n-html="road.w3d">Entre no <strong>Treinador de Bateria Rock</strong>, escolha músicas fáceis (Nível 1) e use o botão Loop para repetir trechos.</p>
             </div>
             <div class="roadmap-item">
-              <span class="week-badge">Semana 4</span>
-              <h4>Música Completa</h4>
-              <p>Abra o projeto <strong>Faith No More — Epic</strong> no <em>Modo Simplificado</em> e toque compasso por compasso até o final!</p>
+              <span class="week-badge" data-i18n="road.w4b">Semana 4</span>
+              <h4 data-i18n="road.w4t">Música Completa</h4>
+              <p data-i18n-html="road.w4d">Abra o projeto <strong>Faith No More — Epic</strong> no <em>Modo Simplificado</em> e toque compasso por compasso até o final!</p>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOVA SEÇÃO: História da Bateria & Timeline Interativa -->
+    <section id="historia" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="hist.kicker">De Vários Músicos a Um Único Instrumento</span>
+          <h2 data-i18n="hist.title">História da Bateria &amp; Linha do Tempo</h2>
+          <p data-i18n="hist.sub">Você sabia que antes de 1909 eram necessárias até 3 ou 4 pessoas diferentes para tocar o que hoje um único baterista toca sozinho? Veja como a bateria nasceu e evoluiu.</p>
+        </div>
+
+        <div class="history-intro-grid">
+          <div class="info-card">
+            <h3 data-i18n="hist.why.title">Por que ela se chama "Bateria"?</h3>
+            <p data-i18n="hist.why.p1">No século XIX, bandas militares e orquestras tinham um músico só para o bumbo, outro para a caixa e outro para os pratos. Nos teatros e clubes de Nova Orleans, o espaço era pequeno e o orçamento curto: os músicos começaram a juntar tudo em volta de uma única cadeira, criando um "conjunto" (trap set / drum kit).</p>
+            <p data-i18n="hist.why.p2">Em português, esse conjunto de tambores e pratos ganhou o nome de "bateria" (como uma bateria de peças trabalhando juntas).</p>
+          </div>
+          <div class="info-card">
+            <h3 data-i18n="hist.key.title">A Invenção que Mudou Tudo (1909)</h3>
+            <p data-i18n="hist.key.p1">O grande divisor de águas foi o pedal de bumbo prático criado por William F. Ludwig em 1909. Com o pé direito livre para pisar no bumbo, as duas mãos ficaram livres para tocar caixa, pratos e efeitos ao mesmo tempo.</p>
+            <p data-i18n="hist.key.p2">Pouco depois veio o chimbal (hi-hat) acionado pelo pé esquerdo, completando a coordenação de 4 membros que define a bateria moderna.</p>
+          </div>
+        </div>
+
+        <!-- Timeline Visual -->
+        <div class="timeline-wrapper">
+          <h3 class="timeline-heading" data-i18n="tl.heading">Linha do Tempo: Como a Bateria Evoluiu no Mundo</h3>
+          <div class="timeline-grid">
+            <article class="timeline-card">
+              <span class="tl-year">1890s</span>
+              <h4 data-i18n="tl.1.t">Bandinhas de Rua e "Double Drumming"</h4>
+              <p data-i18n="tl.1.d">Músicos em Nova Orleans começam a tocar bumbo e caixa juntos usando uma baqueta só ou pedais improvisados de madeira.</p>
+            </article>
+            <article class="timeline-card">
+              <span class="tl-year">1909</span>
+              <h4 data-i18n="tl.2.t">O Pedal Ludwig</h4>
+              <p data-i18n="tl.2.d">William F. Ludwig patenteia o primeiro pedal de bumbo moderno com mola rápida. Nasce oficialmente o kit de bateria.</p>
+            </article>
+            <article class="timeline-card">
+              <span class="tl-year">1920–1940</span>
+              <h4 data-i18n="tl.3.t">Era do Jazz e do Chimbal</h4>
+              <p data-i18n="tl.3.d">Surge o chimbal (hi-hat) e os tons afináveis. Bateristas como Gene Krupa e Buddy Rich transformam o baterista em estrela no palco.</p>
+            </article>
+            <article class="timeline-card">
+              <span class="tl-year">1950–1970</span>
+              <h4 data-i18n="tl.4.t">Explosão do Rock &amp; Peles Plásticas</h4>
+              <p data-i18n="tl.4.d">Peles de plástico (Mylar) substituem o couro animal, aguentando muito mais força. Ringo Starr, John Bonham e Keith Moon popularizam o rock.</p>
+            </article>
+            <article class="timeline-card">
+              <span class="tl-year">1970–1990</span>
+              <h4 data-i18n="tl.5.t">Chegada da Bateria Eletrônica</h4>
+              <p data-i18n="tl.5.d">Surgem os pads eletrônicos (Simmons, Roland) e o padrão MIDI, permitindo tocar com fone de ouvido e usar sons de estúdio.</p>
+            </article>
+            <article class="timeline-card">
+              <span class="tl-year" data-i18n="tl.6.y">2000–Hoje</span>
+              <h4 data-i18n="tl.6.t">Kits Híbridos, Telas Mesh &amp; IA</h4>
+              <p data-i18n="tl.6.d">Peles silenciosas (mesh heads), bateria híbrida e plataformas interativas com Inteligência Artificial — como este portal!</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOVA SEÇÃO: Variações, Acústica vs. Eletrônica, Acessórios & Ilustrações Educativas -->
+    <section id="guia-ilustrado" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="guide.kicker">Material Educativo Completo</span>
+          <h2 data-i18n="guide.title">Tipos de Bateria, Acessórios, Postura e Leitura de Partitura</h2>
+          <p data-i18n="guide.sub">Explore as diferenças entre bateria acústica e eletrônica, os tipos de kits, os acessórios essenciais e desenhos explicativos passo a passo.</p>
+        </div>
+
+        <!-- Acústica vs Eletrônica -->
+        <div class="comparison-block">
+          <h3 class="sub-block-title" data-i18n="comp.title">🔊 Bateria Acústica vs. ⚡ Bateria Eletrônica</h3>
+          <div class="comparison-grid">
+            <article class="comp-card acoustic">
+              <div class="comp-header">
+                <span class="comp-badge amber" data-i18n="comp.ac.badge">Acústica (Tradicional)</span>
+                <h4 data-i18n="comp.ac.title">Som natural de madeira e metal</h4>
+              </div>
+              <ul class="simple-list">
+                <li data-i18n-html="comp.ac.l1"><strong>Como funciona:</strong> O som nasce da vibração real da pele, da madeira dos tambores e do bronze dos pratos.</li>
+                <li data-i18n-html="comp.ac.l2"><strong>Ponto forte:</strong> Expressão e dinâmica incomparáveis; cada toque muda o timbre naturalmente.</li>
+                <li data-i18n-html="comp.ac.l3"><strong>Atenção:</strong> Volume muito alto (95–115 dB). Em apartamento exige abafadores ou sala isolada.</li>
+                <li data-i18n-html="comp.ac.l4"><strong>Ideal para:</strong> Shows ao vivo, estúdios, casas com espaço e quem busca a sensação clássica.</li>
+              </ul>
+            </article>
+
+            <article class="comp-card electronic">
+              <div class="comp-header">
+                <span class="comp-badge blue" data-i18n="comp.el.badge">Eletrônica (Digital)</span>
+                <h4 data-i18n="comp.el.title">Treino silencioso com fone de ouvido</h4>
+              </div>
+              <ul class="simple-list">
+                <li data-i18n-html="comp.el.l1"><strong>Como funciona:</strong> Sensores nos pads de borracha ou tela (mesh) enviam o sinal para um módulo que dispara sons gravados.</li>
+                <li data-i18n-html="comp.el.l2"><strong>Ponto forte:</strong> Você toca de madrugada com fone, ocupa pouco espaço e grava direto no computador via USB/MIDI.</li>
+                <li data-i18n-html="comp.el.l3"><strong>Atenção:</strong> Pratos e chimbal têm resposta diferente dos pratos reais de metal; depende de energia elétrica.</li>
+                <li data-i18n-html="comp.el.l4"><strong>Ideal para:</strong> Apartamentos, iniciantes estudando em casa e gravação rápida.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <!-- Variações de Kits -->
+        <div class="kits-block">
+          <h3 class="sub-block-title" data-i18n="kits.title">🎛️ Principais Variações de Kits de Bateria</h3>
+          <div class="kits-grid">
+            <div class="kit-variant">
+              <span class="kit-tag">4 Peças</span>
+              <h4 data-i18n="kits.k1.t">Kit Jazz / Bop</h4>
+              <p data-i18n="kits.k1.d">Bumbo pequeno (18"), caixa, 1 tom e 1 surdo. Som aberto, leve e fácil de transportar.</p>
+            </div>
+            <div class="kit-variant">
+              <span class="kit-tag">5 Peças</span>
+              <h4 data-i18n="kits.k2.t">Kit Standard (Rock / Pop)</h4>
+              <p data-i18n="kits.k2.d">O mais famoso do mundo: bumbo (20" ou 22"), caixa, 2 tons e 1 surdo. Serve para quase tudo.</p>
+            </div>
+            <div class="kit-variant">
+              <span class="kit-tag">6+ Peças</span>
+              <h4 data-i18n="kits.k3.t">Kit Heavy / Duplo Bumbo</h4>
+              <p data-i18n="kits.k3.d">Vários tons, pratos extras e dois bumbos (ou pedal duplo) para velocidade no metal e rock pesado.</p>
+            </div>
+            <div class="kit-variant">
+              <span class="kit-tag" data-i18n="kits.k4.tag">Compacto</span>
+              <h4 data-i18n="kits.k4.t">Cocktail / Híbrido</h4>
+              <p data-i18n="kits.k4.d">Mistura tambores acústicos reduzidos com pads eletrônicos para tocar em bares pequenos ou eventos.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- GALERIA DE ILUSTRAÇÕES SVG -->
+        <div class="illustrations-block">
+          <h3 class="sub-block-title" data-i18n="illus.title">🎨 Ilustrações, Fluxos com Setas e Guias Visuais</h3>
+
+          <div class="illus-grid-2">
+            <!-- Ilustração 1: Mapa Completo da Bateria (Visão Aérea) -->
+            <figure class="illus-card">
+              <figcaption>
+                <span class="illus-badge amber">1</span>
+                <div>
+                  <strong data-i18n="il1.title">Anatomia da Bateria (Visão de Cima)</strong>
+                  <small data-i18n="il1.sub">Posição padrão para destros — onde fica cada peça ao redor do banco</small>
+                </div>
+              </figcaption>
+              <div class="svg-wrap">
+                <svg viewBox="0 0 640 420" role="img" aria-label="Diagrama de cima da bateria">
+                  <rect width="640" height="420" rx="14" fill="#0b1120"/>
+                  <!-- Bumbo (embaixo do kit, frente do baterista) -->
+                  <rect x="265" y="135" width="110" height="70" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="3"/>
+                  <text x="320" y="175" text-anchor="middle" fill="#fcd34d" font-size="14" font-weight="700" data-i18n="svg.kick">BUMBO</text>
+                  <!-- Tom 1 e Tom 2 -->
+                  <circle cx="265" cy="220" r="34" fill="#172554" stroke="#60a5fa" stroke-width="3"/>
+                  <text x="265" y="225" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">TOM 1</text>
+                  <circle cx="365" cy="220" r="38" fill="#172554" stroke="#60a5fa" stroke-width="3"/>
+                  <text x="365" y="225" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">TOM 2</text>
+                  <!-- Caixa -->
+                  <circle cx="240" cy="300" r="40" fill="#312e81" stroke="#34d399" stroke-width="3"/>
+                  <text x="240" y="305" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="700" data-i18n="svg.snare">CAIXA</text>
+                  <!-- Surdo -->
+                  <circle cx="435" cy="295" r="44" fill="#172554" stroke="#60a5fa" stroke-width="3"/>
+                  <text x="435" y="300" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" data-i18n="svg.floor">SURDO</text>
+                  <!-- Chimbal -->
+                  <circle cx="155" cy="245" r="36" fill="rgba(245,158,11,0.2)" stroke="#fbbf24" stroke-width="3" stroke-dasharray="5 3"/>
+                  <text x="155" y="250" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="700" data-i18n="svg.hihat">CHIMBAL</text>
+                  <!-- Prato Ataque (Crash) -->
+                  <circle cx="170" cy="135" r="44" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="3"/>
+                  <text x="170" y="139" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="700" data-i18n="svg.crash">ATAQUE</text>
+                  <!-- Prato Condução (Ride) -->
+                  <circle cx="465" cy="160" r="52" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="3"/>
+                  <text x="465" y="164" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="700" data-i18n="svg.ride">CONDUÇÃO</text>
+                  <!-- Banco -->
+                  <circle cx="320" cy="365" r="32" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+                  <text x="320" y="370" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700" data-i18n="svg.throne">BANCO</text>
+                  <!-- Setas indicativas de pés -->
+                  <path d="M295 340 L295 215" stroke="#34d399" stroke-width="2" stroke-dasharray="4 4"/>
+                  <text x="320" y="34" text-anchor="middle" fill="#94a3b8" font-size="13" font-weight="600" data-i18n="svg.front">▲ FRENTE (PÚBLICO) ▲</text>
+                  <text x="112" y="388" fill="#cbd5e1" font-size="11" data-i18n="svg.leftfoot">Pé Esq.: Chimbal</text>
+                  <text x="435" y="388" fill="#cbd5e1" font-size="11" data-i18n="svg.rightfoot">Pé Dir.: Pedal Bumbo</text>
+                </svg>
+              </div>
+            </figure>
+
+            <!-- Ilustração 2: Postura e Como Sentar (Fluxo com Setas) -->
+            <figure class="illus-card">
+              <figcaption>
+                <span class="illus-badge blue">2</span>
+                <div>
+                  <strong data-i18n="il2.title">Como Sentar &amp; Postura Correta</strong>
+                  <small data-i18n="il2.sub">Ângulos que evitam dor nas costas e dão firmeza aos pés</small>
+                </div>
+              </figcaption>
+              <div class="svg-wrap">
+                <svg viewBox="0 0 640 420" role="img" aria-label="Ilustração de postura sentada na bateria">
+                  <rect width="640" height="420" rx="14" fill="#0b1120"/>
+                  <!-- Chão -->
+                  <line x1="40" y1="360" x2="600" y2="360" stroke="#475569" stroke-width="3"/>
+                  <!-- Banco -->
+                  <rect x="135" y="255" width="70" height="16" rx="6" fill="#475569"/>
+                  <line x1="170" y1="271" x2="170" y2="360" stroke="#64748b" stroke-width="6"/>
+                  <line x1="170" y1="320" x2="140" y2="360" stroke="#64748b" stroke-width="4"/>
+                  <line x1="170" y1="320" x2="200" y2="360" stroke="#64748b" stroke-width="4"/>
+                  <!-- Baterista (silhueta didática) -->
+                  <circle cx="170" cy="115" r="24" fill="#3b82f6" opacity="0.9"/>
+                  <line x1="170" y1="140" x2="170" y2="250" stroke="#60a5fa" stroke-width="14" stroke-linecap="round"/>
+                  <!-- Coxa e perna com ângulo ~95° -->
+                  <line x1="170" y1="248" x2="285" y2="265" stroke="#60a5fa" stroke-width="12" stroke-linecap="round"/>
+                  <line x1="285" y1="265" x2="305" y2="352" stroke="#60a5fa" stroke-width="12" stroke-linecap="round"/>
+                  <!-- Braço e baqueta -->
+                  <line x1="175" y1="158" x2="230" y2="218" stroke="#93c5fd" stroke-width="10" stroke-linecap="round"/>
+                  <line x1="230" y1="218" x2="295" y2="225" stroke="#93c5fd" stroke-width="9" stroke-linecap="round"/>
+                  <line x1="295" y1="225" x2="365" y2="235" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+                  <!-- Caixa e Bumbo referência -->
+                  <rect x="330" y="238" width="85" height="28" rx="4" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+                  <rect x="305" y="340" width="45" height="18" rx="3" fill="#f59e0b"/>
+                  <!-- Setas e rótulos -->
+                  <line x1="115" y1="140" x2="115" y2="245" stroke="#34d399" stroke-width="2" stroke-dasharray="4 3"/>
+                  <text x="55" y="185" fill="#6ee7b7" font-size="13" font-weight="700" data-i18n="svg.spine">Coluna Ereta</text>
+                  <text x="55" y="202" fill="#94a3b8" font-size="11" data-i18n="svg.shoulders">Ombros soltos</text>
+
+                  <path d="M250 265 A 35 35 0 0 1 285 298" fill="none" stroke="#fbbf24" stroke-width="3"/>
+                  <text x="235" y="315" fill="#fcd34d" font-size="13" font-weight="700">90° – 100°</text>
+                  <text x="365" y="215" fill="#6ee7b7" font-size="12" font-weight="700" data-i18n="svg.snareh">Caixa na altura da cintura</text>
+                  <text x="368" y="348" fill="#fcd34d" font-size="12" font-weight="700" data-i18n="svg.pedal">Calcanhar livre no pedal</text>
+                </svg>
+              </div>
+            </figure>
+
+            <!-- Ilustração 3: Como Segurar e Bater a Baqueta (Fluxo de Golpe) -->
+            <figure class="illus-card">
+              <figcaption>
+                <span class="illus-badge emerald">3</span>
+                <div>
+                  <strong data-i18n="il3.title">Como Segurar &amp; Bater a Baqueta (Fluxo do Golpe)</strong>
+                  <small data-i18n="il3.sub">Pinça leve no fulcro + movimento de pulso e rebote natural</small>
+                </div>
+              </figcaption>
+              <div class="svg-wrap">
+                <svg viewBox="0 0 640 420" role="img" aria-label="Como segurar a baqueta e fluxo do golpe">
+                  <rect width="640" height="420" rx="14" fill="#0b1120"/>
+                  <!-- Parte superior: Pegada (Fulcro) -->
+                  <rect x="28" y="24" width="584" height="170" rx="12" fill="#131c31" stroke="#334155"/>
+                  <text x="48" y="54" fill="#fcd34d" font-size="15" font-weight="700" data-i18n="svg.gripTitle">1. PONTO DE EQUILÍBRIO (FULCRO)</text>
+                  <!-- Baqueta horizontal -->
+                  <line x1="90" y1="120" x2="540" y2="120" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/>
+                  <ellipse cx="545" cy="120" rx="12" ry="7" fill="#fbbf24"/>
+                  <!-- Marca do fulcro (1/3 da base) -->
+                  <circle cx="240" cy="120" r="24" fill="rgba(16,185,129,0.22)" stroke="#34d399" stroke-width="3"/>
+                  <text x="240" y="84" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="700" data-i18n="svg.fulcrum">Pinça: Polegar + Indicador (1/3)</text>
+                  <text x="150" y="166" text-anchor="middle" fill="#94a3b8" font-size="11" data-i18n="svg.butt">Sobra ~2–3 dedos atrás</text>
+                  <text x="425" y="166" text-anchor="middle" fill="#cbd5e1" font-size="11" data-i18n="svg.fingers">Outros dedos apenas apoiam sem apertar</text>
+
+                  <!-- Parte inferior: Fluxo com Setas do Golpe -->
+                  <rect x="28" y="212" width="584" height="184" rx="12" fill="#131c31" stroke="#334155"/>
+                  <text x="48" y="242" fill="#60a5fa" font-size="15" font-weight="700" data-i18n="svg.strokeTitle">2. FLUXO DO GOLPE (NÃO BATA COM O OMBRO!)</text>
+
+                  <!-- Caixa 1: Preparar -->
+                  <rect x="48" y="264" width="150" height="106" rx="10" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
+                  <text x="123" y="294" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="700" data-i18n="svg.st1">1. PREPARAR</text>
+                  <text x="123" y="318" text-anchor="middle" fill="#cbd5e1" font-size="11" data-i18n="svg.st1a">Gire o pulso</text>
+                  <text x="123" y="336" text-anchor="middle" fill="#cbd5e1" font-size="11" data-i18n="svg.st1b">para cima</text>
+                  <!-- Seta 1 -> 2 -->
+                  <path d="M204 317 L238 317" stroke="#fbbf24" stroke-width="3" marker-end="url(#arrowGold)"/>
+
+                  <!-- Caixa 2: Tocar -->
+                  <rect x="246" y="264" width="150" height="106" rx="10" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+                  <text x="321" y="294" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="700" data-i18n="svg.st2">2. TOCAR</text>
+                  <text x="321" y="318" text-anchor="middle" fill="#cbd5e1" font-size="11" data-i18n="svg.st2a">Desça rápido</text>
+                  <text x="321" y="336" text-anchor="middle" fill="#cbd5e1" font-size="11" data-i18n="svg.st2b">no centro da pele</text>
+                  <!-- Seta 2 -> 3 -->
+                  <path d="M402 317 L436 317" stroke="#fbbf24" stroke-width="3"/>
+
+                  <!-- Caixa 3: Rebote -->
+                  <rect x="444" y="264" width="148" height="106" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+                  <text x="518" y="294" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="700" data-i18n="svg.st3">3. REBOTE</text>
+                  <text x="518" y="318" text-anchor="middle" fill="#cbd5e1" font-size="11" data-i18n="svg.st3a">Deixe a baqueta</text>
+                  <text x="518" y="336" text-anchor="middle" fill="#cbd5e1" font-size="11" data-i18n="svg.st3b">voltar sozinha!</text>
+                  <defs>
+                    <marker id="arrowGold" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+                      <path d="M0,0 L0,6 L7,3 z" fill="#fbbf24"/>
+                    </marker>
+                  </defs>
+                </svg>
+              </div>
+            </figure>
+
+            <!-- Ilustração 4: Acessórios Essenciais -->
+            <figure class="illus-card">
+              <figcaption>
+                <span class="illus-badge rose">4</span>
+                <div>
+                  <strong data-i18n="il4.title">Acessórios Essenciais do Baterista</strong>
+                  <small data-i18n="il4.sub">O que ajuda a estudar em casa e proteger a audição</small>
+                </div>
+              </figcaption>
+              <div class="svg-wrap">
+                <svg viewBox="0 0 640 420" role="img" aria-label="Acessórios essenciais da bateria">
+                  <rect width="640" height="420" rx="14" fill="#0b1120"/>
+                  <!-- 6 cards visuais dentro do SVG -->
+                  <g>
+                    <rect x="28" y="26" width="182" height="175" rx="12" fill="#161f32" stroke="#334155"/>
+                    <line x1="55" y1="88" x2="180" y2="68" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/>
+                    <line x1="55" y1="108" x2="180" y2="88" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+                    <text x="119" y="142" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700" data-i18n="svg.acc1">Baquetas 5A / 7A</text>
+                    <text x="119" y="164" text-anchor="middle" fill="#94a3b8" font-size="11" data-i18n="svg.acc1d">5A é o tamanho ideal</text>
+                  </g>
+                  <g>
+                    <rect x="229" y="26" width="182" height="175" rx="12" fill="#161f32" stroke="#334155"/>
+                    <polygon points="320,56 368,84 368,122 320,148 272,122 272,84" fill="#334155" stroke="#60a5fa" stroke-width="3"/>
+                    <text x="320" y="166" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700" data-i18n="svg.acc2">Pad de Estudo</text>
+                    <text x="320" y="185" text-anchor="middle" fill="#94a3b8" font-size="11" data-i18n="svg.acc2d">Treino silencioso</text>
+                  </g>
+                  <g>
+                    <rect x="430" y="26" width="182" height="175" rx="12" fill="#161f32" stroke="#334155"/>
+                    <path d="M482 110 A 38 38 0 0 1 558 110" fill="none" stroke="#34d399" stroke-width="6"/>
+                    <rect x="472" y="102" width="16" height="30" rx="6" fill="#34d399"/>
+                    <rect x="552" y="102" width="16" height="30" rx="6" fill="#34d399"/>
+                    <text x="521" y="162" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700" data-i18n="svg.acc3">Protetor Auricular</text>
+                    <text x="521" y="182" text-anchor="middle" fill="#94a3b8" font-size="11" data-i18n="svg.acc3d">Obrigatório na acústica</text>
+                  </g>
+                  <g>
+                    <rect x="28" y="218" width="182" height="175" rx="12" fill="#161f32" stroke="#334155"/>
+                    <polygon points="119,242 152,326 86,326" fill="#1e293b" stroke="#fb7185" stroke-width="3"/>
+                    <line x1="119" y1="322" x2="142" y2="256" stroke="#fbbf24" stroke-width="4"/>
+                    <text x="119" y="354" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700" data-i18n="svg.acc4">Metrônomo</text>
+                    <text x="119" y="374" text-anchor="middle" fill="#94a3b8" font-size="11" data-i18n="svg.acc4d">Mantém o tempo firme</text>
+                  </g>
+                  <g>
+                    <rect x="229" y="218" width="182" height="175" rx="12" fill="#161f32" stroke="#334155"/>
+                    <rect x="292" y="248" width="56" height="72" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="3"/>
+                    <text x="320" y="354" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700" data-i18n="svg.acc5">Pedal de Bumbo</text>
+                    <text x="320" y="374" text-anchor="middle" fill="#94a3b8" font-size="11" data-i18n="svg.acc5d">Simples ou Duplo</text>
+                  </g>
+                  <g>
+                    <rect x="430" y="218" width="182" height="175" rx="12" fill="#161f32" stroke="#334155"/>
+                    <ellipse cx="521" cy="272" rx="44" ry="16" fill="#334155" stroke="#60a5fa" stroke-width="3"/>
+                    <line x1="521" y1="288" x2="521" y2="328" stroke="#94a3b8" stroke-width="6"/>
+                    <text x="521" y="354" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700" data-i18n="svg.acc6">Banco (Throne)</text>
+                    <text x="521" y="374" text-anchor="middle" fill="#94a3b8" font-size="11" data-i18n="svg.acc6d">Estável e regulável</text>
+                  </g>
+                </svg>
+              </div>
+            </figure>
+          </div>
+
+          <!-- Ilustração 5 (Largura Total): Leitura de Partitura de Bateria Interativa -->
+          <figure class="illus-card illus-wide">
+            <figcaption class="illus-wide-cap">
+              <div>
+                <span class="illus-badge amber">5</span>
+                <strong data-i18n="il5.title">Guia Visual de Leitura de Partitura de Bateria (Sem Medo!)</strong>
+                <small data-i18n="il5.sub">Na bateria, cada linha/espaço representa uma peça do kit — não é nota dó-ré-mi!</small>
+              </div>
+              <button type="button" id="btnPlaySheetExample" class="btn btn-primary btn-sm" data-i18n="il5.btn">▶ Ouvir este Compasso de Exemplo</button>
+            </figcaption>
+            <div class="svg-wrap">
+              <svg viewBox="0 0 1000 320" role="img" aria-label="Leitura de partitura de bateria em 5 linhas">
+                <rect width="1000" height="320" rx="14" fill="#0b1120"/>
+                <!-- Legenda esquerda -->
+                <text x="36" y="42" fill="#fcd34d" font-size="15" font-weight="700" data-i18n="svg.staffTitle">PAUTA DE 5 LINHAS (LEVADA BÁSICA 4/4)</text>
+
+                <!-- 5 linhas da pauta -->
+                <line x1="40" y1="110" x2="960" y2="110" stroke="#475569" stroke-width="2"/>
+                <line x1="40" y1="138" x2="960" y2="138" stroke="#475569" stroke-width="2"/>
+                <line x1="40" y1="166" x2="960" y2="166" stroke="#475569" stroke-width="2"/>
+                <line x1="40" y1="194" x2="960" y2="194" stroke="#475569" stroke-width="2"/>
+                <line x1="40" y1="222" x2="960" y2="222" stroke="#475569" stroke-width="2"/>
+
+                <!-- Clave neutra de percussão + 4/4 -->
+                <rect x="64" y="138" width="12" height="56" fill="#cbd5e1"/>
+                <rect x="82" y="138" width="12" height="56" fill="#cbd5e1"/>
+                <text x="115" y="156" fill="#f8fafc" font-size="34" font-weight="800">4</text>
+                <text x="115" y="206" fill="#f8fafc" font-size="34" font-weight="800">4</text>
+
+                <!-- Coluna de Mapa (Onde fica cada peça) -->
+                <g>
+                  <text x="200" y="92" text-anchor="middle" fill="#fbbf24" font-size="18" font-weight="800">×</text>
+                  <text x="260" y="92" fill="#fcd34d" font-size="12" font-weight="700" data-i18n="svg.mapHH">Chimbal (acima da 5ª linha)</text>
+
+                  <ellipse cx="200" cy="152" rx="10" ry="7" fill="#34d399"/>
+                  <text x="260" y="156" fill="#6ee7b7" font-size="12" font-weight="700" data-i18n="svg.mapSnare">Caixa (3º espaço)</text>
+
+                  <ellipse cx="200" cy="208" rx="10" ry="7" fill="#60a5fa"/>
+                  <text x="260" y="212" fill="#93c5fd" font-size="12" font-weight="700" data-i18n="svg.mapKick">Bumbo (1º espaço)</text>
+                </g>
+
+                <!-- Barra divisória -->
+                <line x1="470" y1="110" x2="470" y2="222" stroke="#94a3b8" stroke-width="3"/>
+
+                <!-- Compasso 4/4 de exemplo: Tempos 1, 2, 3, 4 -->
+                <!-- Tempo 1: Chimbal + Bumbo -->
+                <text x="540" y="94" text-anchor="middle" fill="#fbbf24" font-size="22" font-weight="800">×</text>
+                <ellipse cx="540" cy="208" rx="11" ry="8" fill="#60a5fa"/>
+                <line x1="550" y1="90" x2="550" y2="208" stroke="#cbd5e1" stroke-width="2"/>
+                <text x="540" y="262" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="800">1</text>
+
+                <!-- Tempo 2: Chimbal + Caixa -->
+                <text x="650" y="94" text-anchor="middle" fill="#fbbf24" font-size="22" font-weight="800">×</text>
+                <ellipse cx="650" cy="152" rx="11" ry="8" fill="#34d399"/>
+                <line x1="660" y1="90" x2="660" y2="152" stroke="#cbd5e1" stroke-width="2"/>
+                <text x="650" y="262" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="800">2</text>
+
+                <!-- Tempo 3: Chimbal + Bumbo -->
+                <text x="760" y="94" text-anchor="middle" fill="#fbbf24" font-size="22" font-weight="800">×</text>
+                <ellipse cx="760" cy="208" rx="11" ry="8" fill="#60a5fa"/>
+                <line x1="770" y1="90" x2="770" y2="208" stroke="#cbd5e1" stroke-width="2"/>
+                <text x="760" y="262" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="800">3</text>
+
+                <!-- Tempo 4: Chimbal + Caixa -->
+                <text x="870" y="94" text-anchor="middle" fill="#fbbf24" font-size="22" font-weight="800">×</text>
+                <ellipse cx="870" cy="152" rx="11" ry="8" fill="#34d399"/>
+                <line x1="880" y1="90" x2="880" y2="152" stroke="#cbd5e1" stroke-width="2"/>
+                <text x="870" y="262" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="800">4</text>
+
+                <!-- Barra dupla final -->
+                <line x1="946" y1="110" x2="946" y2="222" stroke="#94a3b8" stroke-width="2"/>
+                <line x1="954" y1="110" x2="954" y2="222" stroke="#94a3b8" stroke-width="5"/>
+
+                <text x="500" y="298" text-anchor="middle" fill="#94a3b8" font-size="13" data-i18n="svg.noteTip">Regra de ouro: "×" sempre indica Pratos (Chimbal/Ataque/Condução) e bolinha cheia indica Tambores (Caixa/Bumbo/Tons).</text>
+              </svg>
+            </div>
+          </figure>
         </div>
       </div>
     </section>
@@ -225,20 +659,20 @@
     <section id="bateria-virtual" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Teste Agora Sem Instalar Nada</span>
-          <h2>Bateria Virtual para Iniciantes</h2>
-          <p>Clique nas peças abaixo ou use o teclado do computador. Você também pode ligar a <strong>Levada Automática</strong> para ouvir como o "1, 2, 3, 4" soa na prática!</p>
+          <span class="section-kicker" data-i18n="vk.kicker">Teste Agora Sem Instalar Nada</span>
+          <h2 data-i18n="vk.title">Bateria Virtual para Iniciantes</h2>
+          <p data-i18n-html="vk.sub">Clique nas peças abaixo ou use o teclado do computador. Você também pode ligar a <strong>Levada Automática</strong> para ouvir como o "1, 2, 3, 4" soa na prática!</p>
         </div>
 
         <div class="drumkit-panel">
           <div class="drumkit-controls">
-            <button id="btnDemoBeat" class="btn btn-primary">▶ Ouvir Primeira Levada (1-2-3-4)</button>
+            <button id="btnDemoBeat" class="btn btn-primary" data-i18n="vk.demo">▶ Ouvir Primeira Levada (1-2-3-4)</button>
             <div class="bpm-inline">
-              <label for="portalBpm">Velocidade: <strong id="portalBpmVal">75</strong> BPM</label>
+              <label for="portalBpm"><span data-i18n="vk.speed">Velocidade:</span> <strong id="portalBpmVal">75</strong> BPM</label>
               <input type="range" id="portalBpm" min="50" max="130" value="75" />
             </div>
             <div class="beat-counter" aria-live="polite">
-              <span>Contagem:</span>
+              <span data-i18n="vk.count">Contagem:</span>
               <strong id="beatNum1" class="beat-dot">1</strong>
               <strong id="beatNum2" class="beat-dot">2</strong>
               <strong id="beatNum3" class="beat-dot">3</strong>
@@ -248,48 +682,48 @@
 
           <div class="drum-pads-grid" id="drumPadsGrid">
             <button class="drum-pad pad-cymbal" data-sound="crash" data-key="Q">
-              <span class="pad-key">Tecla Q</span>
-              <strong>Prato Ataque</strong>
-              <small>Finaliza viradas</small>
+              <span class="pad-key" data-i18n="pad.q">Tecla Q</span>
+              <strong data-i18n="pad.crash">Prato Ataque</strong>
+              <small data-i18n="pad.crashd">Finaliza viradas</small>
             </button>
             <button class="drum-pad pad-tom" data-sound="tom1" data-key="W">
-              <span class="pad-key">Tecla W</span>
-              <strong>Tom 1 (Agudo)</strong>
-              <small>Para viradas</small>
+              <span class="pad-key" data-i18n="pad.w">Tecla W</span>
+              <strong data-i18n="pad.tom1">Tom 1 (Agudo)</strong>
+              <small data-i18n="pad.tom1d">Para viradas</small>
             </button>
             <button class="drum-pad pad-tom" data-sound="tom2" data-key="E">
-              <span class="pad-key">Tecla E</span>
-              <strong>Tom 2 (Médio)</strong>
-              <small>Para viradas</small>
+              <span class="pad-key" data-i18n="pad.e">Tecla E</span>
+              <strong data-i18n="pad.tom2">Tom 2 (Médio)</strong>
+              <small data-i18n="pad.tom2d">Para viradas</small>
             </button>
             <button class="drum-pad pad-cymbal" data-sound="ride" data-key="R">
-              <span class="pad-key">Tecla R</span>
-              <strong>Prato Condução</strong>
-              <small>Refrão das músicas</small>
+              <span class="pad-key" data-i18n="pad.r">Tecla R</span>
+              <strong data-i18n="pad.ride">Prato Condução</strong>
+              <small data-i18n="pad.rided">Refrão das músicas</small>
             </button>
 
             <button class="drum-pad pad-hihat" data-sound="hihat" data-key="A">
-              <span class="pad-key">Tecla A</span>
-              <strong>Chimbal</strong>
-              <small>Mão direita (1-2-3-4)</small>
+              <span class="pad-key" data-i18n="pad.a">Tecla A</span>
+              <strong data-i18n="pad.hihat">Chimbal</strong>
+              <small data-i18n="pad.hihatd">Mão direita (1-2-3-4)</small>
             </button>
             <button class="drum-pad pad-snare" data-sound="snare" data-key="S">
-              <span class="pad-key">Tecla S</span>
-              <strong>Caixa ("TÁ")</strong>
-              <small>Mão esquerda (2 e 4)</small>
+              <span class="pad-key" data-i18n="pad.s">Tecla S</span>
+              <strong data-i18n="pad.snare">Caixa ("TÁ")</strong>
+              <small data-i18n="pad.snared">Mão esquerda (2 e 4)</small>
             </button>
             <button class="drum-pad pad-kick" data-sound="kick" data-key=" ">
-              <span class="pad-key">ESPAÇO</span>
-              <strong>Bumbo ("TUM")</strong>
-              <small>Pé direito (1 e 3)</small>
+              <span class="pad-key" data-i18n="pad.space">ESPAÇO</span>
+              <strong data-i18n="pad.kick">Bumbo ("TUM")</strong>
+              <small data-i18n="pad.kickd">Pé direito (1 e 3)</small>
             </button>
             <button class="drum-pad pad-tom" data-sound="floor" data-key="D">
-              <span class="pad-key">Tecla D</span>
-              <strong>Surdo (Grave)</strong>
-              <small>Fim das viradas</small>
+              <span class="pad-key" data-i18n="pad.d">Tecla D</span>
+              <strong data-i18n="pad.floor">Surdo (Grave)</strong>
+              <small data-i18n="pad.floord">Fim das viradas</small>
             </button>
           </div>
-          <p class="hint-text" id="lastHitLabel">💡 Dica: clique em qualquer peça acima ou pressione Espaço, A, S, D, Q, W, E, R no teclado.</p>
+          <p class="hint-text" id="lastHitLabel" data-i18n="vk.hint">💡 Dica: clique em qualquer peça acima ou pressione Espaço, A, S, D, Q, W, E, R no teclado.</p>
         </div>
       </div>
     </section>
@@ -298,93 +732,93 @@
     <section id="projetos-github" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Menu de Projetos no GitHub</span>
-          <h2>4 Treinadores Gratuitos para Você Evoluir</h2>
-          <p>Todos esses projetos já estão prontos e publicados no GitHub do autor (<strong>welles-abreu</strong>). Veja para que serve cada um e abra direto no seu navegador:</p>
+          <span class="section-kicker" data-i18n="gh.kicker">Menu de Projetos no GitHub</span>
+          <h2 data-i18n="gh.title">4 Treinadores Gratuitos para Você Evoluir</h2>
+          <p data-i18n-html="gh.sub">Todos esses projetos já estão prontos e publicados no GitHub do autor (<strong>welles-abreu</strong>) com suporte a Português e Inglês. Veja para que serve cada um:</p>
         </div>
 
         <div class="projects-grid">
           <!-- Projeto 1: DrumPad Academy -->
           <article class="project-card" id="proj-drumpad">
             <div class="project-top">
-              <span class="project-badge amber">Projeto 1 • Base e Mãos</span>
+              <span class="project-badge amber" data-i18n="p1.badge">Projeto 1 • Base e Mãos</span>
               <h3>DrumPad Academy</h3>
-              <p class="project-sub">Mestre dos Rudimentos</p>
+              <p class="project-sub" data-i18n="p1.sub">Mestre dos Rudimentos</p>
             </div>
-            <p class="project-desc">
+            <p class="project-desc" data-i18n-html="p1.desc">
               <strong>O que é em linguagem simples:</strong> É uma academia para suas mãos. Antes de sair batendo em tudo, o baterista treina combinações simples de direita e esquerda (chamadas de <em>rudimentos</em>) para ganhar controle e velocidade.
             </p>
             <ul class="project-points">
-              <li>✅ <strong>100 exercícios progressivos</strong> do zero ao avançado.</li>
-              <li>✅ Controle fácil de velocidade (BPM) e busca por exercício.</li>
-              <li>✅ Botão para marcar cada exercício que você já dominou.</li>
+              <li data-i18n-html="p1.l1">✅ <strong>100 exercícios progressivos</strong> do zero ao avançado.</li>
+              <li data-i18n="p1.l2">✅ Controle fácil de velocidade (BPM) e busca por exercício.</li>
+              <li data-i18n="p1.l3">✅ Botão para marcar cada exercício que você já dominou.</li>
             </ul>
             <div class="project-actions">
-              <a href="https://welles-abreu.github.io/BateriaRudimentos/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Abrir App Online ↗</a>
-              <a href="https://github.com/welles-abreu/BateriaRudimentos" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Código no GitHub</a>
+              <a href="https://welles-abreu.github.io/BateriaRudimentos/" data-app-url="https://welles-abreu.github.io/BateriaRudimentos/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="gh.openApp">Abrir App Online ↗</a>
+              <a href="https://github.com/welles-abreu/BateriaRudimentos" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" data-i18n="gh.viewCode">Código no GitHub</a>
             </div>
           </article>
 
           <!-- Projeto 2: Treinador de Bateria Viradas -->
           <article class="project-card" id="proj-viradas">
             <div class="project-top">
-              <span class="project-badge blue">Projeto 2 • Transições</span>
-              <h3>Treinador de Bateria: Viradas</h3>
+              <span class="project-badge blue" data-i18n="p2.badge">Projeto 2 • Transições</span>
+              <h3 data-i18n="p2.title">Treinador de Bateria: Viradas</h3>
               <p class="project-sub">DrumFill Academy</p>
             </div>
-            <p class="project-desc">
+            <p class="project-desc" data-i18n-html="p2.desc">
               <strong>O que é em linguagem simples:</strong> "Virada" é aquele momento emocionante em que o baterista passa pelos tambores antes do refrão. Esse app ensina <strong>100 viradas</strong> sem deixar você perder o tempo da música.
             </p>
             <ul class="project-points">
-              <li>✅ Modo <strong>Só a Virada</strong> ou <strong>Contexto Musical</strong> (3 compassos de ritmo + virada + prato).</li>
-              <li>✅ Registra o seu recorde de velocidade (BPM máximo) em cada virada.</li>
-              <li>✅ Permite salvar seu progresso em arquivo e continuar depois.</li>
+              <li data-i18n-html="p2.l1">✅ Modo <strong>Só a Virada</strong> ou <strong>Contexto Musical</strong> (3 compassos de ritmo + virada + prato).</li>
+              <li data-i18n="p2.l2">✅ Registra o seu recorde de velocidade (BPM máximo) em cada virada.</li>
+              <li data-i18n="p2.l3">✅ Permite salvar seu progresso em arquivo e continuar depois.</li>
             </ul>
             <div class="project-actions">
-              <a href="https://welles-abreu.github.io/BateriaViradas/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Abrir App Online ↗</a>
-              <a href="https://github.com/welles-abreu/BateriaViradas" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Código no GitHub</a>
+              <a href="https://welles-abreu.github.io/BateriaViradas/" data-app-url="https://welles-abreu.github.io/BateriaViradas/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="gh.openApp">Abrir App Online ↗</a>
+              <a href="https://github.com/welles-abreu/BateriaViradas" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" data-i18n="gh.viewCode">Código no GitHub</a>
             </div>
           </article>
 
           <!-- Projeto 3: Treinador de Bateria Rock -->
           <article class="project-card" id="proj-rock">
             <div class="project-top">
-              <span class="project-badge emerald">Projeto 3 • Repertório</span>
-              <h3>Treinador de Bateria Rock</h3>
+              <span class="project-badge emerald" data-i18n="p3.badge">Projeto 3 • Repertório</span>
+              <h3 data-i18n="p3.title">Treinador de Bateria Rock</h3>
               <p class="project-sub">DrumAcademy Pro</p>
             </div>
-            <p class="project-desc">
+            <p class="project-desc" data-i18n-html="p3.desc">
               <strong>O que é em linguagem simples:</strong> É onde você coloca a mão na massa tocando ritmos de verdade! Reúne <strong>100 músicas de rock</strong> divididas por tamanho e dificuldade, começando por clássicos fáceis como <em>We Will Rock You</em>.
             </p>
             <ul class="project-points">
-              <li>✅ Escolha entre <strong>Nível 1, 2 ou 3</strong> na mesma música.</li>
-              <li>✅ Função <strong>Loop A-B</strong> para repetir só a parte que achou difícil.</li>
-              <li>✅ Metrônomo integrado e opção de silenciar a guia para tocar sozinho.</li>
+              <li data-i18n-html="p3.l1">✅ Escolha entre <strong>Nível 1, 2 ou 3</strong> na mesma música.</li>
+              <li data-i18n-html="p3.l2">✅ Função <strong>Loop A-B</strong> para repetir só a parte que achou difícil.</li>
+              <li data-i18n="p3.l3">✅ Metrônomo integrado e opção de silenciar a guia para tocar sozinho.</li>
             </ul>
             <div class="project-actions">
-              <a href="https://welles-abreu.github.io/BateriaRock/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Abrir App Online ↗</a>
-              <a href="https://github.com/welles-abreu/BateriaRock" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Código no GitHub</a>
+              <a href="https://welles-abreu.github.io/BateriaRock/" data-app-url="https://welles-abreu.github.io/BateriaRock/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="gh.openApp">Abrir App Online ↗</a>
+              <a href="https://github.com/welles-abreu/BateriaRock" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" data-i18n="gh.viewCode">Código no GitHub</a>
             </div>
           </article>
 
           <!-- Projeto 4: Faith No More - Epic -->
           <article class="project-card" id="proj-epic">
             <div class="project-top">
-              <span class="project-badge rose">Projeto 4 • Música Completa</span>
+              <span class="project-badge rose" data-i18n="p4.badge">Projeto 4 • Música Completa</span>
               <h3>Faith No More — Epic</h3>
               <p class="project-sub">Epic Drum Trainer Studio</p>
             </div>
-            <p class="project-desc">
+            <p class="project-desc" data-i18n-html="p4.desc">
               <strong>O que é em linguagem simples:</strong> Um estúdio dedicado inteiro a uma música famosa: <em>"Epic"</em>, da banda Faith No More (87 BPM). Ele mostra exatamente o que tocar em cada compasso, do começo ao fim.
             </p>
             <ul class="project-points">
-              <li>✅ <strong>Modo Simplificado</strong> (ideal para iniciantes) e <strong>Modo Original</strong>.</li>
-              <li>✅ Navegue compasso por compasso e use <strong>Auto +2 BPM</strong> para acelerar aos poucos.</li>
-              <li>✅ Tem até botão para gravar um vídeo do seu treino direto no navegador!</li>
+              <li data-i18n-html="p4.l1">✅ <strong>Modo Simplificado</strong> (ideal para iniciantes) e <strong>Modo Original</strong>.</li>
+              <li data-i18n-html="p4.l2">✅ Navegue compasso por compasso e use <strong>Auto +2 BPM</strong> para acelerar aos poucos.</li>
+              <li data-i18n="p4.l3">✅ Tem até botão para gravar um vídeo do seu treino direto no navegador!</li>
             </ul>
             <div class="project-actions">
-              <a href="https://welles-abreu.github.io/epic-drum-trainer/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Abrir App Online ↗</a>
-              <a href="https://github.com/welles-abreu/epic-drum-trainer" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Código no GitHub</a>
+              <a href="https://welles-abreu.github.io/epic-drum-trainer/" data-app-url="https://welles-abreu.github.io/epic-drum-trainer/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="gh.openApp">Abrir App Online ↗</a>
+              <a href="https://github.com/welles-abreu/epic-drum-trainer" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm" data-i18n="gh.viewCode">Código no GitHub</a>
             </div>
           </article>
         </div>
@@ -395,16 +829,16 @@
     <section id="infografico" class="section section-alt">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Bastidores da Criação</span>
-          <h2>Infográfico: O Portal, os Projetos e o Uso de IA e Agentes</h2>
-          <p>Entenda de forma visual como este portal e os 4 aplicativos do menu foram construídos com a ajuda de Inteligência Artificial e Agentes autônomos.</p>
+          <span class="section-kicker" data-i18n="info.kicker">Bastidores da Criação</span>
+          <h2 data-i18n="info.title">Infográfico: O Portal, os Projetos e o Uso de IA e Agentes</h2>
+          <p data-i18n="info.sub">Entenda de forma visual como este portal e os 4 aplicativos do menu foram construídos com a ajuda de Inteligência Artificial e Agentes autônomos.</p>
         </div>
 
         <!-- Infográfico Visual Gerado por IA -->
         <div class="infographic-image-card">
           <div class="infographic-toolbar">
-            <span>🖼️ Infográfico Ilustrado (Alta Resolução)</span>
-            <a href="assets/infografico-portal-bateria.jpg" download="infografico-portal-bateria.jpg" class="btn btn-secondary btn-sm">⬇ Baixar Infográfico (JPG)</a>
+            <span data-i18n="info.imgLabel">🖼️ Infográfico Ilustrado (Alta Resolução)</span>
+            <a href="assets/infografico-portal-bateria.jpg" download="infografico-portal-bateria.jpg" class="btn btn-secondary btn-sm" data-i18n="info.dlBtn">⬇ Baixar Infográfico (JPG)</a>
           </div>
           <div class="infographic-img-wrap">
             <img src="assets/infografico-portal-bateria.jpg" alt="Infográfico explicando o Portal de Bateria para Iniciantes, os 4 projetos do GitHub e o processo de criação com IA e Agentes" loading="lazy" />
@@ -413,66 +847,66 @@
 
         <!-- Infográfico Interativo Detalhado (Texto nítido e acessível) -->
         <div class="interactive-infographic">
-          <h3 class="infographic-subtitle">Como a IA e os Agentes Criaram Tudo Passo a Passo</h3>
+          <h3 class="infographic-subtitle" data-i18n="info.aiTitle">Como a IA e os Agentes Criaram Tudo Passo a Passo</h3>
 
           <div class="ai-flow-grid">
             <div class="ai-step-card">
               <span class="ai-step-num">01</span>
-              <h4>Ideia &amp; Didática Humana</h4>
-              <p>O autor definiu o objetivo: <strong>ensinar bateria para quem nunca tocou</strong>, usando linguagem simples e exercícios reais em vez de teoria pesada.</p>
+              <h4 data-i18n="ai.s1t">Ideia &amp; Didática Humana</h4>
+              <p data-i18n-html="ai.s1d">O autor definiu o objetivo: <strong>ensinar bateria para quem nunca tocou</strong>, usando linguagem simples e exercícios reais em vez de teoria pesada.</p>
             </div>
             <div class="ai-step-card">
               <span class="ai-step-num">02</span>
-              <h4>Agente Pedagógico</h4>
-              <p>Organizou a trilha em 4 degraus: <em>Mãos (Rudimentos) → Viradas → Ritmos de Rock → Música Completa (Epic)</em>, criando 300+ lições progressivas.</p>
+              <h4 data-i18n="ai.s2t">Agente Pedagógico</h4>
+              <p data-i18n-html="ai.s2d">Organizou a trilha em 4 degraus: <em>Mãos (Rudimentos) → Viradas → Ritmos de Rock → Música Completa (Epic)</em>, criando 300+ lições progressivas.</p>
             </div>
             <div class="ai-step-card">
               <span class="ai-step-num">03</span>
-              <h4>Agente de Áudio no Navegador</h4>
-              <p>Em vez de depender de arquivos MP3 pesados, programou a <strong>Web Audio API</strong> para gerar sons de bumbo, caixa, pratos e metrônomo na hora.</p>
+              <h4 data-i18n="ai.s3t">Agente de Áudio no Navegador</h4>
+              <p data-i18n-html="ai.s3d">Em vez de depender de arquivos MP3 pesados, programou a <strong>Web Audio API</strong> para gerar sons de bumbo, caixa, pratos e metrônomo na hora.</p>
             </div>
             <div class="ai-step-card">
               <span class="ai-step-num">04</span>
-              <h4>Agente de Interface &amp; Publicação</h4>
-              <p>Criou telas claras com contadores visuais, salvamento automático no navegador e publicou os 4 projetos gratuitamente no <strong>GitHub Pages</strong>.</p>
+              <h4 data-i18n="ai.s4t">Agente de Interface &amp; Publicação</h4>
+              <p data-i18n-html="ai.s4d">Criou telas claras com contadores visuais, suporte bilíngue (PT/EN), e publicou tudo gratuitamente no <strong>GitHub Pages</strong>.</p>
             </div>
           </div>
 
           <div class="creation-table-wrap">
-            <h4>Resumo do Processo de Criação de Cada Projeto do Menu</h4>
+            <h4 data-i18n="tbl.title">Resumo do Processo de Criação de Cada Projeto do Menu</h4>
             <table class="creation-table">
               <thead>
                 <tr>
-                  <th>Projeto</th>
-                  <th>Problema que Resolve</th>
-                  <th>O que a IA Construiu</th>
+                  <th data-i18n="tbl.h1">Projeto</th>
+                  <th data-i18n="tbl.h2">Problema que Resolve</th>
+                  <th data-i18n="tbl.h3">O que a IA Construiu</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><strong>Portal Bateria Zero</strong></td>
-                  <td>Iniciante não sabe por onde começar nem o nome das peças.</td>
-                  <td>Guia sem jargões, bateria virtual clicável, infográfico e vídeo tutorial narrado.</td>
+                  <td data-i18n="tbl.r1a">Iniciante não sabe por onde começar, história, postura ou partitura.</td>
+                  <td data-i18n="tbl.r1b">Guia bilíngue sem jargões, ilustrações SVG, bateria virtual, infográfico e vídeo tutorial.</td>
                 </tr>
                 <tr>
                   <td><strong>DrumPad Academy</strong></td>
-                  <td>Mãos travadas e falta de coordenação direita/esquerda.</td>
-                  <td>Motor de 100 rudimentos com busca, controle de BPM e marcação de domínio.</td>
+                  <td data-i18n="tbl.r2a">Mãos travadas e falta de coordenação direita/esquerda.</td>
+                  <td data-i18n="tbl.r2b">Motor de 100 rudimentos com busca, controle de BPM e marcação de domínio.</td>
                 </tr>
                 <tr>
-                  <td><strong>Treinador de Viradas</strong></td>
-                  <td>Aluno se perde no tempo quando tenta fazer uma virada.</td>
-                  <td>100 viradas com modo "Contexto Musical" (3 ritmos + virada + prato) e recorde de BPM.</td>
+                  <td data-i18n="tbl.r3a0"><strong>Treinador de Viradas</strong></td>
+                  <td data-i18n="tbl.r3a">Aluno se perde no tempo quando tenta fazer uma virada.</td>
+                  <td data-i18n="tbl.r3b">100 viradas com modo "Contexto Musical" (3 ritmos + virada + prato) e recorde de BPM.</td>
                 </tr>
                 <tr>
-                  <td><strong>Treinador de Bateria Rock</strong></td>
-                  <td>Falta de motivação ao treinar só exercícios isolados.</td>
-                  <td>Catálogo de 100 músicas de rock com 3 níveis, Loop A-B e metrônomo.</td>
+                  <td data-i18n="tbl.r4a0"><strong>Treinador de Bateria Rock</strong></td>
+                  <td data-i18n="tbl.r4a">Falta de motivação ao treinar só exercícios isolados.</td>
+                  <td data-i18n="tbl.r4b">Catálogo de 100 músicas de rock com 3 níveis, Loop A-B e metrônomo.</td>
                 </tr>
                 <tr>
                   <td><strong>Faith No More — Epic</strong></td>
-                  <td>Tocar uma música inteira parece impossível no começo.</td>
-                  <td>Estúdio compasso a compasso com Modo Simplificado, Auto +2 BPM e gravador de vídeo.</td>
+                  <td data-i18n="tbl.r5a">Tocar uma música inteira parece impossível no começo.</td>
+                  <td data-i18n="tbl.r5b">Estúdio compasso a compasso com Modo Simplificado, Auto +2 BPM e gravador de vídeo.</td>
                 </tr>
               </tbody>
             </table>
@@ -485,16 +919,16 @@
     <section id="video-tutorial" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Guia em Vídeo Passo a Passo</span>
-          <h2>Vídeo Tutorial: Como Usar o Portal e os 4 Projetos</h2>
-          <p>Dê o play abaixo para assistir a uma explicação animada e narrada em português mostrando cada tela e botão. Se quiser, você também pode baixar o vídeo!</p>
+          <span class="section-kicker" data-i18n="vid.kicker">Guia em Vídeo Passo a Passo</span>
+          <h2 data-i18n="vid.title">Vídeo Tutorial: Como Usar o Portal e os 4 Projetos</h2>
+          <p data-i18n="vid.sub">Dê o play abaixo para assistir a uma explicação animada e narrada (em Português ou Inglês conforme o idioma escolhido) mostrando cada tela e botão.</p>
         </div>
 
         <div class="video-studio">
           <div class="video-stage-wrap">
             <canvas id="tutorialCanvas" width="1280" height="720" aria-label="Player do vídeo tutorial animado"></canvas>
             <div class="video-overlay-play" id="videoOverlayPlay">
-              <button id="btnBigPlay" class="big-play-btn" aria-label="Iniciar vídeo tutorial">▶ Assistir Vídeo Tutorial</button>
+              <button id="btnBigPlay" class="big-play-btn" data-i18n="vid.bigPlay" aria-label="Iniciar vídeo tutorial">▶ Assistir Vídeo Tutorial</button>
             </div>
           </div>
 
@@ -508,31 +942,31 @@
 
             <div class="video-buttons-row">
               <div class="video-left-btns">
-                <button id="btnVideoPlayPause" class="btn btn-primary btn-sm">▶ Play</button>
-                <button id="btnVideoRestart" class="btn btn-ghost btn-sm">↺ Reiniciar</button>
+                <button id="btnVideoPlayPause" class="btn btn-primary btn-sm" data-i18n="vid.play">▶ Play</button>
+                <button id="btnVideoRestart" class="btn btn-ghost btn-sm" data-i18n="vid.restart">↺ Reiniciar</button>
                 <label class="toggle-chip">
                   <input type="checkbox" id="chkNarration" checked />
-                  <span>🔊 Narração em Voz</span>
+                  <span data-i18n="vid.voice">🔊 Narração em Voz</span>
                 </label>
                 <label class="toggle-chip">
                   <input type="checkbox" id="chkDrumSfx" checked />
-                  <span>🥁 Som de Bateria</span>
+                  <span data-i18n="vid.sfx">🥁 Som de Bateria</span>
                 </label>
               </div>
               <div class="video-right-btns">
-                <button id="btnExportVideo" class="btn btn-secondary btn-sm">⬇ Gravar e Baixar Vídeo (.webm)</button>
+                <button id="btnExportVideo" class="btn btn-secondary btn-sm" data-i18n="vid.export">⬇ Gravar e Baixar Vídeo (.webm)</button>
               </div>
             </div>
-            <p class="video-status-msg" id="videoStatusMsg">Clique em Play ou escolha um capítulo abaixo para começar.</p>
+            <p class="video-status-msg" id="videoStatusMsg" data-i18n="vid.statusIdle">Clique em Play ou escolha um capítulo abaixo para começar.</p>
           </div>
 
           <div class="video-chapters" id="videoChapters">
-            <button class="chapter-btn active" data-chapter="0">1. Bem-vindo ao Portal</button>
-            <button class="chapter-btn" data-chapter="1">2. Bateria Virtual (1-2-3-4)</button>
-            <button class="chapter-btn" data-chapter="2">3. DrumPad Academy</button>
-            <button class="chapter-btn" data-chapter="3">4. Treinador de Viradas</button>
-            <button class="chapter-btn" data-chapter="4">5. Treinador de Bateria Rock</button>
-            <button class="chapter-btn" data-chapter="5">6. Faith No More: Epic &amp; IA</button>
+            <button class="chapter-btn active" data-chapter="0" data-i18n="vid.ch0">1. Bem-vindo ao Portal</button>
+            <button class="chapter-btn" data-chapter="1" data-i18n="vid.ch1">2. Bateria Virtual (1-2-3-4)</button>
+            <button class="chapter-btn" data-chapter="2" data-i18n="vid.ch2">3. DrumPad Academy</button>
+            <button class="chapter-btn" data-chapter="3" data-i18n="vid.ch3">4. Treinador de Viradas</button>
+            <button class="chapter-btn" data-chapter="4" data-i18n="vid.ch4">5. Treinador de Bateria Rock</button>
+            <button class="chapter-btn" data-chapter="5" data-i18n="vid.ch5">6. Faith No More: Epic &amp; IA</button>
           </div>
         </div>
       </div>
@@ -542,14 +976,14 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div>
-        <strong>Bateria Zero — Portal de Aprendizagem para Iniciantes</strong>
-        <p>Integrado aos projetos de <a href="https://github.com/welles-abreu" target="_blank" rel="noopener noreferrer">github.com/welles-abreu</a>. Criado com auxílio de IA e Agentes.</p>
+        <strong>Bateria Zero — <span data-i18n="footer.sub">Portal de Aprendizagem para Iniciantes</span></strong>
+        <p data-i18n-html="footer.desc">Integrado aos projetos de <a href="https://github.com/welles-abreu" target="_blank" rel="noopener noreferrer">github.com/welles-abreu</a>. Criado com auxílio de IA e Agentes.</p>
       </div>
       <div class="footer-links">
-        <a href="https://welles-abreu.github.io/BateriaRudimentos/" target="_blank" rel="noopener noreferrer">DrumPad Academy</a>
-        <a href="https://welles-abreu.github.io/BateriaViradas/" target="_blank" rel="noopener noreferrer">Treinador Viradas</a>
-        <a href="https://welles-abreu.github.io/BateriaRock/" target="_blank" rel="noopener noreferrer">Treinador Rock</a>
-        <a href="https://welles-abreu.github.io/epic-drum-trainer/" target="_blank" rel="noopener noreferrer">Faith No More Epic</a>
+        <a href="https://welles-abreu.github.io/BateriaRudimentos/" data-app-url="https://welles-abreu.github.io/BateriaRudimentos/" target="_blank" rel="noopener noreferrer">DrumPad Academy</a>
+        <a href="https://welles-abreu.github.io/BateriaViradas/" data-app-url="https://welles-abreu.github.io/BateriaViradas/" target="_blank" rel="noopener noreferrer" data-i18n="footer.f2">Treinador Viradas</a>
+        <a href="https://welles-abreu.github.io/BateriaRock/" data-app-url="https://welles-abreu.github.io/BateriaRock/" target="_blank" rel="noopener noreferrer" data-i18n="footer.f3">Treinador Rock</a>
+        <a href="https://welles-abreu.github.io/epic-drum-trainer/" data-app-url="https://welles-abreu.github.io/epic-drum-trainer/" target="_blank" rel="noopener noreferrer">Faith No More Epic</a>
       </div>
     </div>
   </footer>
