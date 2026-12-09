@@ -1988,3 +1988,122 @@ body.view-mobile .drum-pads-grid {
   font-size: 0.82rem;
   color: #94a3b8;
 }
+
+.nav-link-featured {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.48);
+  color: #fde68a !important;
+  border-radius: 999px;
+  padding: 0.42rem 0.85rem;
+}
+
+.nav-link-featured:hover {
+  background: rgba(245, 158, 11, 0.28);
+}
+
+.featured-apps-strip {
+  padding: 1.75rem 0 2.25rem;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(11, 15, 25, 0.98));
+  border-top: 1px solid rgba(245, 158, 11, 0.25);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.featured-apps-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.featured-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fbbf24;
+  margin-bottom: 0.2rem;
+}
+
+.featured-apps-head h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  color: #f8fafc;
+}
+
+.featured-apps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.featured-app-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.1rem;
+  border-radius: 14px;
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  text-decoration: none;
+  color: #f8fafc;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.featured-app-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.featured-app-card.accent-amber { border-top: 3px solid #f59e0b; }
+.featured-app-card.accent-amber:hover { border-color: #f59e0b; }
+.featured-app-card.accent-blue { border-top: 3px solid #3b82f6; }
+.featured-app-card.accent-blue:hover { border-color: #3b82f6; }
+.featured-app-card.accent-emerald { border-top: 3px solid #10b981; }
+.featured-app-card.accent-emerald:hover { border-color: #10b981; }
+.featured-app-card.accent-rose { border-top: 3px solid #f43f5e; }
+.featured-app-card.accent-rose:hover { border-color: #f43f5e; }
+
+.featured-app-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.featured-open-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fde68a;
+}
+
+.featured-app-card h3 {
+  margin: 0.15rem 0 0;
+  font-size: 1.02rem;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.featured-app-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  line-height: 1.4;
+}
+
+@media (max-width: 1024px) {
+  .featured-apps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .featured-apps-grid {
+    grid-template-columns: 1fr;
+  }
+}
