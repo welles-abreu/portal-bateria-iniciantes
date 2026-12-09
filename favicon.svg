@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Bateria Zero">
+  <rect width="64" height="64" rx="14" fill="#0b0f19"/>
+  <ellipse cx="32" cy="24" rx="20" ry="7" fill="#f59e0b"/>
+  <rect x="12" y="24" width="40" height="20" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+  <ellipse cx="32" cy="44" rx="20" ry="7" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+  <line x1="16" y1="12" x2="29" y2="23" stroke="#fef3c7" stroke-width="3" stroke-linecap="round"/>
+  <line x1="48" y1="12" x2="35" y2="23" stroke="#fef3c7" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://welles-abreu.github.io/portal-bateria-iniciantes/sitemap.xml
